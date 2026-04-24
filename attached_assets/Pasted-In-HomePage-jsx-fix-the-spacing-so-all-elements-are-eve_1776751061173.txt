@@ -1,0 +1,93 @@
+In HomePage.jsx, fix the spacing so all elements are evenly distributed on screen with no large empty gaps. The middle section between social icons and explore button has too much empty space.
+
+EXACT FIX:
+Replace the entire content div with this:
+jsx<div className="relative z-10 flex flex-col items-center justify-between px-6"
+  style={{ height: '100dvh', paddingTop: '5%', paddingBottom: '5%' }}>
+
+  {/* TOP — Logo + Name + Tagline + Divider + Social */}
+  <div className="flex flex-col items-center gap-2">
+
+    <div className="w-16 h-16 rounded-full border-4 border-yellow-400
+      bg-red-700 flex items-center justify-center shadow-lg">
+      <span className="font-bangers text-white text-xs text-center leading-tight">
+        ROLLS &<br/>BOWLS
+      </span>
+    </div>
+
+    <h1 className="font-bangers text-white text-4xl tracking-wide
+      text-center leading-tight drop-shadow-lg">
+      BOMB ROLLS<br/>& BOWLS
+    </h1>
+
+    <p className="font-poppins italic text-yellow-400 text-xs text-center">
+      Freshly Rolled. Boldly Bowled.
+    </p>
+
+    <div className="w-10 h-0.5 bg-yellow-400 rounded-full" />
+
+    <div className="flex gap-3">
+      {[FaInstagram, FaFacebookF, FaYoutube].map((Icon, i) => (
+        <motion.a key={i} href="#" whileTap={{ scale: 0.88 }}
+          className="w-11 h-11 rounded-xl border-2 border-yellow-400
+            flex items-center justify-center text-yellow-400 text-lg
+            hover:bg-yellow-400 hover:text-red-800 transition-all">
+          <Icon />
+        </motion.a>
+      ))}
+    </div>
+  </div>
+
+  {/* MIDDLE — Explore Button */}
+  <motion.button onClick={onExplore}
+    whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.02 }}
+    className="w-full bg-yellow-400 text-red-800 font-poppins font-bold
+      text-sm tracking-widest rounded-full py-4 flex items-center
+      justify-center gap-2 shadow-lg">
+    <FaUtensils /> EXPLORE OUR MENU
+  </motion.button>
+
+  {/* BOTTOM — Address + Contact + Powered By */}
+  <div className="flex flex-col items-center gap-2">
+
+    <div className="flex items-start gap-1.5 text-center">
+      <FaMapMarkerAlt className="text-yellow-400 text-xs mt-0.5 shrink-0" />
+      <p className="font-poppins text-white text-xs leading-relaxed">
+        Shop No. 8, Trishul Commercial Complex,<br/>
+        Shiv Mandir Road, Ambernath East,<br/>
+        Maharashtra 421501
+      </p>
+    </div>
+
+    <div className="flex items-center gap-1.5">
+      <FaPhone className="text-yellow-400 text-xs" />
+      <p className="font-poppins text-white text-xs font-semibold">
+        +91 6754567687
+      </p>
+    </div>
+
+    <div className="text-center">
+      <p className="font-poppins text-white/40 text-xs">Powered by</p>
+      <p className="font-poppins font-bold text-yellow-400 text-xs tracking-wide">
+        VyuhX Technologies
+      </p>
+    </div>
+
+  </div>
+</div>
+
+ALSO add this to index.css:
+csshtml, body, #root {
+  height: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+WHY THIS FIXES IT:
+
+justify-between with 3 sections (top, middle, bottom) = equal spacing automatically
+paddingTop: '5%' and paddingBottom: '5%' = breathing room on edges
+No hardcoded margins or gaps between sections
+Works on all screen sizes — 375px to 430px

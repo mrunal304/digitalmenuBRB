@@ -1,0 +1,102 @@
+Design and generate a clean, premium, mobile-first homepage for a QR-based restaurant menu web app.
+
+IMPORTANT:
+This is ONLY a temporary landing screen (homepage), not the full menu page.
+
+Goal:
+When a user scans a QR code, this homepage should appear first, creating a strong first impression and guiding the user to click “View Menu”.
+
+Design Direction:
+
+* Light theme (NO dark theme)
+* Background: soft gradient (white → light cream or light orange)
+* Style: modern, minimal, premium
+* Inspired by luxury food brands but clean and uncluttered
+
+Color Palette:
+
+* Primary: Warm Red (#DC2626)
+* Accent: Soft Orange (#FB923C)
+* Background: White / Cream
+* Text: Dark gray / black
+
+Sections to include:
+
+1. Brand Header
+
+* Centered logo or restaurant name (Bomb Rolls & Bowls)
+* Styled as a soft elevated card (rounded-xl, shadow-lg)
+* Slight gradient background
+
+2. Tagline
+
+* Example: “Fresh • Bold • Handcrafted”
+* Small, spaced lettering
+
+3. Hero Image
+
+* High-quality food image (bowl or rolls)
+* Rounded corners
+* Subtle shadow
+* Slight zoom-in animation
+
+4. Description Text
+
+* Short line:
+  “Flavour-packed wraps, bowls & bites made fresh, served with love”
+
+5. Category Preview (Optional)
+
+* 3 small cards:
+
+  * Rolls
+  * Bowls
+  * Loaded
+* With icons or emojis
+* Soft background, rounded corners
+
+6. CTA Button (MOST IMPORTANT)
+
+* Large full-width button at bottom
+* Text: “View Menu →”
+* Gradient (red → orange)
+* Rounded-xl
+* Shadow + hover animation
+* Sticky on mobile bottom
+
+7. Footer Micro Text
+
+* Small text:
+  “Scan • Browse • Enjoy”
+
+Animations:
+
+* Fade-in on load
+* Slight upward motion for elements
+* Button hover scale
+* Smooth transitions
+
+UX Rules:
+
+* Mobile-first design
+* Large touch targets
+* Clean spacing
+* No clutter
+* Fast loading feel
+
+Tech (for Replit generation):
+
+* React (Vite)
+* Tailwind CSS
+* Framer Motion
+
+Important:
+Do NOT show full menu here.
+This page should ONLY act as a welcome screen with a strong CTA.
+
+Output:
+
+* Clean React component (Home.jsx)
+* Tailwind styling
+* Proper spacing and layout
+* Ready to integrate with a “Menu” section/page

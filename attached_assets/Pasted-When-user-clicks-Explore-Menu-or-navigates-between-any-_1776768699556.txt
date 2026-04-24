@@ -1,0 +1,164 @@
+When user clicks Explore Menu or navigates between any pages, show a brief logo splash screen — just the logo centered on cream background for 1 second, then fade into next page. No spinning, no zooming, no scaling. Just logo appears and disappears smoothly.
+
+REPLACE App.jsx with this:
+jsximport { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import HomePage from "./HomePage";
+import MenuPage from "./MenuPage";
+import CategoryPage from "./CategoryPage";
+import ItemDetailPage from "./ItemDetailPage";
+
+// LOGO SPLASH SCREEN COMPONENT
+function LogoSplash() {
+  return (
+    <motion.div
+      key="splash"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: '#FDF0EC',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 999,
+        gap: '12px',
+      }}
+    >
+      {/* LOGO CIRCLE */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.3 }}
+        style={{
+          width: '90px',
+          height: '90px',
+          borderRadius: '50%',
+          background: '#C41230',
+          border: '3px solid #FFD700',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 4px 24px rgba(196,18,48,0.25)',
+        }}
+      >
+        <span style={{
+          fontFamily: 'Bangers',
+          color: '#FFD700',
+          fontSize: '11px',
+          textAlign: 'center',
+          lineHeight: 1.3,
+        }}>
+          ROLLS &<br/>BOWLS
+        </span>
+      </motion.div>
+
+      {/* BRAND NAME BELOW LOGO */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3, delay: 0.1 }}
+        style={{
+          fontFamily: 'Bangers',
+          color: '#C41230',
+          fontSize: '22px',
+          letterSpacing: '2px',
+          margin: 0,
+        }}
+      >
+        BOMB ROLLS & BOWLS
+      </motion.p>
+    </motion.div>
+  );
+}
+
+export default function App() {
+  const [page, setPage] = useState("home");
+  const [showSplash, setShowSplash] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  // NAVIGATION WITH LOGO FLASH
+  const navigate = (targetPage, extra = {}) => {
+    setShowSplash(true);
+    setTimeout(() => {
+      if (extra.category) setSelectedCategory(extra.category);
+      if (extra.item) setSelectedItem(extra.item);
+      setPage(targetPage);
+      setTimeout(() => {
+        setShowSplash(false);
+      }, 300);
+    }, 900);
+  };
+
+  return (
+    <div style={{
+      width: '100%',
+      minHeight: '100dvh',
+      background: '#FDF0EC',
+      overflow: 'hidden',
+    }}>
+
+      {/* LOGO SPLASH OVERLAY */}
+      <AnimatePresence>
+        {showSplash && <LogoSplash />}
+      </AnimatePresence>
+
+      {/* PAGE CONTENT */}
+      <AnimatePresence mode="wait">
+
+        {page === "home" && (
+          <motion.div key="home"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <HomePage onExplore={() => navigate("menu")} />
+          </motion.div>
+        )}
+
+        {page === "menu" && (
+          <motion.div key="menu"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <MenuPage
+              onBack={() => navigate("home")}
+              onSelectCategory={(cat) =>
+                navigate("category", { category: cat })}
+            />
+          </motion.div>
+        )}
+
+        {page === "category" && (
+          <motion.div key="category"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <CategoryPage
+              category={selectedCategory}
+              onBack={() => navigate("menu")}
+              onSelectItem={(item) =>
+                navigate("item", { item: item })}
+            />
+          </motion.div>
+        )}
+
+        {page === "item" && (
+          <motion.div key="item"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <ItemDetailPage
+              item={selectedItem}
+              category={selectedCategory}
+              onBack={() => navigate("category")}
+            />
+          </motion.div>
+        )}
+
+      </AnimatePresence>
+    </div>
+  );
+}

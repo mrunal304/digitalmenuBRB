@@ -1,0 +1,279 @@
+I want to build a mobile homepage card for a restaurant called Bomb Rolls & Bowls using React JS + Tailwind CSS + Framer Motion + React Icons. Follow every instruction below exactly.
+
+STEP 1 — PROJECT SETUP
+Create a React app and install these packages:
+npm install framer-motion react-icons
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+In index.html <head>, add:
+html<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+STEP 2 — tailwind.config.js
+Replace the entire file with:
+jsexport default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        brandRed: "#CC0000",
+        darkRed: "#7A0000",
+        deepRed: "#8B0000",
+        brandYellow: "#FFD700",
+        lightYellow: "#FFF9E0",
+      },
+      fontFamily: {
+        bangers: ["Bangers", "cursive"],
+        poppins: ["Poppins", "sans-serif"],
+      },
+    },
+  },
+  plugins: [],
+}
+
+STEP 3 — index.css
+Replace entire file with:
+css@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+STEP 4 — App.jsx
+Replace entire file with this complete component:
+jsximport { motion } from "framer-motion";
+import {
+  FaInstagram, FaFacebookF, FaYoutube,
+  FaUtensils, FaStar, FaMapMarkerAlt,
+  FaPhone, FaGlobe, FaPlay
+} from "react-icons/fa";
+
+export default function App() {
+
+  const openVideo = () => {
+    window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+  };
+
+  const openGoogle = () => {
+    window.open("https://g.page/r/YOUR_GOOGLE_REVIEW_LINK", "_blank");
+  };
+
+  const staggerContainer = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12 } }
+  };
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 24 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  };
+
+  return (
+    // PAGE BACKGROUND
+    <div
+      className="min-h-screen w-full flex items-center justify-center py-10 px-4"
+      style={{
+        background: "radial-gradient(ellipse at center, #CC0000 0%, #8B0000 50%, #7A0000 100%)"
+      }}
+    >
+      {/* CARD */}
+      <motion.div
+        className="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+      >
+
+        {/* TOP YELLOW ACCENT BAR */}
+        <div className="h-2 w-full bg-brandYellow" />
+
+        <motion.div
+          className="flex flex-col items-center px-6 pb-6"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="show"
+        >
+
+          {/* LOGO CIRCLE */}
+          <motion.div
+            variants={fadeUp}
+            className="mt-6 w-24 h-24 rounded-full border-4 border-brandYellow shadow-lg bg-brandRed flex items-center justify-center"
+          >
+            <span className="font-bangers text-white text-center text-xs leading-tight px-2">
+              ROLLS &<br />BOWLS
+            </span>
+          </motion.div>
+
+          {/* RESTAURANT NAME */}
+          <motion.h1
+            variants={fadeUp}
+            className="font-bangers text-deepRed text-4xl tracking-wide text-center mt-3 leading-tight"
+          >
+            BOMB ROLLS<br />& BOWLS
+          </motion.h1>
+
+          {/* TAGLINE */}
+          <motion.p
+            variants={fadeUp}
+            className="font-poppins italic text-brandYellow text-sm text-center mt-1 font-medium"
+          >
+            Freshly Rolled. Boldly Bowled.
+          </motion.p>
+
+          {/* DIVIDER */}
+          <motion.div variants={fadeUp} className="w-16 h-0.5 bg-brandYellow rounded-full mt-4" />
+
+          {/* VIDEO THUMBNAIL */}
+          <motion.div
+            variants={fadeUp}
+            className="relative w-full mt-5 rounded-2xl overflow-hidden cursor-pointer"
+            onClick={openVideo}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            {/* placeholder dark bg — replace with real food image */}
+            <div className="w-full h-44 bg-gray-800 flex items-center justify-center">
+              <img
+                src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400"
+                alt="Restaurant food"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            {/* PLAY BUTTON OVERLAY */}
+            <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+              <div className="w-14 h-14 rounded-full bg-brandYellow flex items-center justify-center shadow-lg">
+                <FaPlay className="text-deepRed text-xl ml-1" />
+              </div>
+            </div>
+            {/* BOTTOM LABEL */}
+            <div className="absolute bottom-3 left-3 bg-black/60 rounded-full px-3 py-1">
+              <span className="font-poppins text-white text-xs font-semibold">
+                Watch Our Story
+              </span>
+            </div>
+          </motion.div>
+
+          {/* SOCIAL ICONS */}
+          <motion.div variants={fadeUp} className="flex gap-4 mt-5">
+            {[
+              { icon: <FaInstagram />, link: "https://instagram.com" },
+              { icon: <FaFacebookF />, link: "https://facebook.com" },
+              { icon: <FaYoutube />, link: "https://youtube.com" },
+            ].map((item, i) => (
+              <motion.a
+                key={i}
+                href={item.link}
+                target="_blank"
+                rel="noreferrer"
+                className="w-12 h-12 rounded-xl border-2 border-brandYellow flex items-center justify-center text-brandYellow text-xl hover:bg-lightYellow transition-all duration-200"
+                whileTap={{ scale: 0.9 }}
+              >
+                {item.icon}
+              </motion.a>
+            ))}
+          </motion.div>
+
+          {/* EXPLORE MENU BUTTON */}
+          <motion.button
+            variants={fadeUp}
+            className="w-full mt-5 border-2 border-brandYellow rounded-full py-3 flex items-center justify-center gap-2 font-poppins font-bold text-deepRed text-sm tracking-widest hover:bg-brandYellow hover:text-white transition-all duration-300"
+            whileTap={{ scale: 0.97 }}
+          >
+            <FaUtensils className="text-brandYellow group-hover:text-white" />
+            EXPLORE OUR MENU
+          </motion.button>
+
+          {/* GOOGLE RATING */}
+          <motion.div variants={fadeUp} className="mt-6 text-center">
+            <p
+              onClick={openGoogle}
+              className="font-poppins text-brandYellow text-sm cursor-pointer underline underline-offset-2 hover:text-deepRed transition-colors duration-200"
+            >
+              Click to Rate us on Google
+            </p>
+            <motion.div
+              className="flex justify-center gap-1 mt-2"
+              variants={staggerContainer}
+              initial="hidden"
+              animate="show"
+            >
+              {[...Array(5)].map((_, i) => (
+                <motion.span
+                  key={i}
+                  variants={fadeUp}
+                >
+                  <FaStar className="text-brandYellow text-2xl" />
+                </motion.span>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* DIVIDER */}
+          <motion.div variants={fadeUp} className="w-full h-px bg-gray-100 mt-6" />
+
+          {/* ADDRESS SECTION */}
+          <motion.div variants={fadeUp} className="mt-5 w-full text-center">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <FaMapMarkerAlt className="text-brandYellow" />
+              <span className="border border-brandYellow rounded-full px-5 py-1 font-poppins font-semibold text-deepRed text-xs tracking-widest">
+                ADDRESS
+              </span>
+            </div>
+            <p className="font-poppins text-xs text-gray-500 leading-relaxed px-2">
+              Shop No. 8, Trishul Commercial Complex, Opposite Shiv Basav Society
+              Shiv Dham, Shiv Mandir Road, Ambernath East, Ambernath,
+              Maharashtra 421501
+            </p>
+          </motion.div>
+
+          {/* DIVIDER */}
+          <motion.div variants={fadeUp} className="w-full h-px bg-gray-100 mt-5" />
+
+          {/* CONTACT SECTION */}
+          <motion.div variants={fadeUp} className="mt-5 w-full text-center">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <FaPhone className="text-brandYellow" />
+              <span className="border border-brandYellow rounded-full px-5 py-1 font-poppins font-semibold text-deepRed text-xs tracking-widest">
+                CONTACT
+              </span>
+            </div>
+            <p className="font-poppins text-sm text-gray-700 mt-1">+91 6754567687</p>
+            
+              href="https://www.bombrollsandbowls.in"
+              target="_blank"
+              rel="noreferrer"
+              className="font-poppins text-sm text-brandYellow underline underline-offset-2 hover:text-deepRed transition-colors duration-200"
+            >
+              www.bombrollsandbowls.in
+            </a>
+          </motion.div>
+
+          {/* DIVIDER */}
+          <motion.div variants={fadeUp} className="w-full h-px bg-gray-100 mt-5" />
+
+          {/* FOOTER */}
+          <motion.div variants={fadeUp} className="mt-4 mb-2 text-center">
+            <p className="font-poppins text-xs text-gray-400">Developed By</p>
+            <p className="font-poppins font-bold text-brandRed text-sm tracking-wide">
+              VyuhX Technologies
+            </p>
+          </motion.div>
+
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+IMPORTANT NOTES:
+
+Replace the Unsplash image URL with your actual restaurant food photo
+Replace YOUR_GOOGLE_REVIEW_LINK with your actual Google review link
+Replace YouTube video URL with your actual restaurant video
+Replace social media href links with actual profile URLs
+The card is perfectly centered on all screen sizes
+All animations run automatically on page load with stagger effect
+Every button has tap/hover animation via Framer Motion

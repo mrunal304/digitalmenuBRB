@@ -1,0 +1,158 @@
+Build a premium QR-based static digital restaurant menu web app using React.js, Tailwind CSS, Framer Motion, and React Icons.
+
+PRIMARY GOAL:
+Create a mobile-first restaurant menu UI that feels luxurious, elegant, compact, and very easy to use.
+This is a static frontend-only experience. No backend, no ordering, no cart, no payment.
+
+DESIGN PRIORITY:
+UI/UX is the top priority.
+The app must be fast, visually premium, and optimized for mobile QR users.
+Minimize scrolling and make it easy to browse categories and dishes quickly.
+
+STYLE DIRECTION:
+- Use an orange + black + white premium food aesthetic inspired by the provided reference.
+- Make it feel modern, refined, and high-end.
+- Use glassmorphism lightly, soft shadows, thin borders, and elegant spacing.
+- Avoid clutter, oversized cards, and outdated restaurant menu styles.
+- Use luxury typography and strong visual hierarchy.
+- The UI should feel like a premium restaurant app, not a basic static menu.
+
+USER FLOW:
+QR Scan
+→ Homepage
+→ Click "View Menu"
+→ Category List Screen
+→ Click a category
+→ Category Detail Screen
+
+SCREEN REQUIREMENTS:
+
+1) HOMEPAGE
+- Full-screen mobile-first luxury landing page.
+- Include restaurant branding/logo area.
+- Use one premium food hero image/banner.
+- Add a short elegant tagline.
+- Add one CTA button only: "View Menu".
+- The homepage should feel polished, simple, and premium.
+- Use a dark background with orange accents, white text, and subtle glow effects.
+
+2) CATEGORY LIST SCREEN
+IMPORTANT: Do not create tall vertical cards that force too much scrolling.
+Instead, show compact category listing boxes that fit mostly within one screen.
+Use either:
+- compact stacked rows, or
+- a clean 2-column grid of small category boxes.
+
+Each category item should have:
+- Small thumbnail image.
+- Category name.
+- Short one-line description.
+- Arrow / explore icon.
+
+Categories:
+- Rolls
+- Bowls
+- Panini
+- Salads
+- Nachos
+- Loaded Fries
+- Quesadillas
+- Build Your Own Bowl
+
+Special treatment:
+- Highlight "Build Your Own Bowl" as a special section.
+- Add a gold glow, premium border, badge "Special", and slight elevation.
+- Make it visually distinct but still elegant.
+
+The category list screen must be compact, clean, premium, and easy to scan quickly on mobile.
+
+3) CATEGORY DETAIL SCREEN
+When a category is opened, show 6–8 dishes in a compact premium layout.
+Use a modern 2-column grid on mobile if possible.
+Do NOT use giant cards.
+
+Each dish card should include:
+- Dish image.
+- Dish name.
+- Price.
+- Short description.
+- Badge if special or popular.
+
+Example for Bowls:
+- Chicken Mexican Bowl
+- Paneer Tikka Bowl
+- Peri Peri Chicken Bowl
+- Falafel Power Bowl
+- Chipotle Veg Bowl
+- Exotic Protein Bowl
+- Special Offer badge on selected dishes
+
+Use premium food card styling:
+- Rounded corners.
+- Subtle shadow.
+- Thin orange/gold border.
+- Clean spacing.
+- Elegant text hierarchy.
+- Touch-friendly size.
+
+4) COMPONENTS
+Create reusable components:
+- Header
+- HeroSection
+- CategoryCompactCard
+- SpecialCategoryCard
+- DishCard
+- Badge
+- Button
+- BackButton
+- PageTransitionWrapper
+- Footer
+
+5) MOTION
+Use Framer Motion for:
+- Page transitions.
+- Tap/press animation.
+- Card hover/scale effects.
+- Fade-in for list items.
+- Subtle premium reveal animation.
+Keep animations smooth and understated.
+
+6) NAVIGATION
+- Homepage → Category list screen → Category detail screen.
+- Use React state or simple route-like view switching.
+- Keep the UX fast and intuitive.
+- Include a clean back button.
+
+7) UI GUIDELINES
+- Mobile-first only.
+- Minimal scrolling.
+- Clear hierarchy.
+- Premium visual balance.
+- Use compact spacing.
+- Use readable font sizes.
+- Make the interface feel expensive and refined.
+- Keep category access fast.
+- Use dark surfaces with orange accents and white text.
+- Use consistent icon style from React Icons.
+
+8) TECH
+- React.js
+- Tailwind CSS
+- Framer Motion
+- React Icons
+
+9) CONTENT
+Use realistic placeholder content for categories and dishes.
+Use premium food photography-style placeholders.
+The design should be clean enough that it can later be converted into a real menu system.
+
+10) OUTPUT EXPECTATION
+Generate a beautiful, working frontend with:
+- Homepage
+- Category list screen
+- Category detail screen
+- Reusable components
+- Elegant premium styling
+- Smooth transitions
+- Mobile-first responsive design
+- Static data only

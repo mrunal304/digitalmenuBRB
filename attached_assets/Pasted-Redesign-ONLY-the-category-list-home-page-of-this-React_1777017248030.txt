@@ -1,0 +1,87 @@
+Redesign ONLY the category list/home page of this React app. Do NOT change any data, logic, routing, or backend. Only update the visual design/CSS/JSX styling.
+ 
+=== FONTS ===
+Add to index.html inside <head>:
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+ 
+=== BRAND COLORS ===
+--brand-red: #C8102E
+--brand-yellow: #FFD700
+--brand-dark: #1A0A0A
+--brand-bg: #FFF5F5
+--brand-card: #FFFFFF
+--brand-muted: #9A8080
+ 
+=== PAGE WRAPPER ===
+- Background: #FFF5F5
+- Max-width: 430px, centered on desktop
+- Height: 100dvh, inner content scrollable
+ 
+=== HEADER (sticky top) ===
+- Background: #C8102E, flat (no shadow)
+- Left: back chevron in a 32x32 white semi-transparent rounded square
+- Center: "OUR MENU" — Bebas Neue, 22px, white, letter-spacing 0.05em
+- Below title: "8 categories · 39 dishes" — Nunito, 12px, color #FFD700
+ 
+=== SEARCH BAR (below header) ===
+- White pill input, full width, 16px horizontal padding, margin 12px 16px
+- Placeholder: "Search dishes..."
+- Left: red magnifying glass SVG icon
+- Border: 1px solid #f0dada, border-radius: 50px
+- Filters the category grid live as user types
+ 
+=== SECTION LABEL ===
+- "All Categories" — Nunito 600, 13px, color #C8102E
+- Margin: 12px 16px 8px
+ 
+=== CATEGORY GRID ===
+- 2-column grid
+- gap: 12px
+- padding: 0 16px 90px (leave room for bottom nav)
+ 
+=== EACH CATEGORY TILE CARD ===
+- border-radius: 18px
+- background: white
+- border: 1px solid #f5e0e0
+- box-shadow: 0 2px 12px rgba(200,16,46,0.07)
+- overflow: hidden
+- cursor: pointer
+- On tap: scale(0.97), transition 150ms
+ 
+IMAGE AREA (top of tile):
+- height: 110px
+- background fallback: use the category's light color (e.g. #FFF0F0)
+- <img> fills full width+height, object-fit: cover, object-position: center
+- If image fails: show emoji centered at 32px font-size
+ 
+INFO AREA (bottom of tile):
+- padding: 10px 12px 12px
+- Category name: Bebas Neue, 16px, #1A0A0A, letter-spacing 0.03em
+- Tagline: Nunito, 11px, #9A8080, margin-top 2px, line-height 1.4, max 2 lines, text-overflow ellipsis
+- Bottom row (flex, space-between, align-center, margin-top 8px):
+    LEFT: item count pill — background #FFF0F0, color #C8102E, Nunito 700, 10px, padding 3px 10px, border-radius 20px
+    RIGHT: "›" chevron, color #C8102E, font-size 18px
+ 
+=== PAGE LOAD ANIMATION ===
+Tiles fade in + slide up on load with staggered delay:
+- Each tile: opacity 0→1, translateY 20px→0
+- Duration: 350ms ease-out
+- Delay: index * 60ms (so tile 0 = 0ms, tile 1 = 60ms, tile 2 = 120ms, etc.)
+ 
+=== BOTTOM NAV BAR (fixed, bottom 0) ===
+- Background: white, border-top: 1px solid #f5e0e0, height: 60px
+- 3 tabs: Home (house icon), Menu (grid icon), Info (circle-i icon)
+- Active: #C8102E, inactive: #C8B0B0
+- Label: Nunito 10px below each icon
+- Active tab: Home
+ 
+=== IMAGES ===
+Each category tile image src should point to: /images/{categoryId}.jpg
+(rolls.jpg, bowls.jpg, salads.jpg, panini.jpg, nachos.jpg, fries.jpg, quesadillas.jpg, byob.jpg)
+These files are already in /public/images/ — just make sure the img src paths are correct.
+ 
+=== DO NOT CHANGE ===
+- Any existing data files or menuData
+- Navigation/routing logic
+- The detail/item list page
+- Any other pages or components not related to the category home grid

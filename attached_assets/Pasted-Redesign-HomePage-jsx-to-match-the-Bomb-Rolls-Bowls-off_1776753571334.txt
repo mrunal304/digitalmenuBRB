@@ -1,0 +1,268 @@
+Redesign HomePage.jsx to match the Bomb Rolls & Bowls offline menu card theme from the reference image. Red background, yellow accents, white text, clean bold typography — exactly like their physical menu card.
+
+DESIGN RULES:
+Background:
+
+Solid deep red: #C41230
+Add a very subtle diagonal stripe texture using CSS:
+
+cssbackground-color: #C41230;
+background-image: repeating-linear-gradient(
+  45deg,
+  transparent,
+  transparent 40px,
+  rgba(0,0,0,0.03) 40px,
+  rgba(0,0,0,0.03) 80px
+);
+Card/Border:
+
+Single centered card with a double yellow border:
+
+cssborder: 3px solid #FFD700;
+outline: 1px solid #FFD700;
+outline-offset: -8px;
+border-radius: 16px;
+background: rgba(0,0,0,0.15);
+backdrop-filter: blur(2px);
+
+Max width: 360px, centered, height: 100dvh on outer wrapper
+Card padding: 24px 20px
+
+Fonts:
+
+Bangers — logo, restaurant name
+Poppins — all other text
+
+Colors:
+
+Background: #C41230
+Card border: #FFD700
+Restaurant name: #FFFFFF
+Tagline: #FFD700
+Icons & button border: #FFD700
+Icon color: #FFD700
+Explore button: yellow fill #FFD700, text dark red #8B0000
+Address/Contact text: #FFFFFF
+Powered by label: rgba(255,255,255,0.5)
+Powered by name: #FFD700
+
+
+COMPLETE HomePage.jsx:
+jsximport { motion } from "framer-motion";
+import {
+  FaInstagram, FaFacebookF, FaYoutube,
+  FaUtensils, FaMapMarkerAlt, FaPhone
+} from "react-icons/fa";
+
+export default function HomePage({ onExplore }) {
+
+  const fadeUp = (delay) => ({
+    initial: { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 0.45 }
+  });
+
+  return (
+    /* PAGE WRAPPER */
+    <div style={{
+      height: '100dvh',
+      overflow: 'hidden',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundcolor: '#C41230',
+      backgroundImage: `repeating-linear-gradient(
+        45deg, transparent, transparent 40px,
+        rgba(0,0,0,0.03) 40px, rgba(0,0,0,0.03) 80px
+      ), radial-gradient(ellipse at center, #D41A35 0%, #A01020 100%)`,
+    }}>
+
+      {/* MAIN CARD WITH DOUBLE YELLOW BORDER */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        style={{
+          width: '100%',
+          maxWidth: '360px',
+          height: 'calc(100dvh - 40px)',
+          margin: '20px',
+          border: '2.5px solid #FFD700',
+          outline: '1.5px solid #FFD700',
+          outlineOffset: '-10px',
+          borderRadius: '16px',
+          background: 'rgba(0,0,0,0.12)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'space-evenly',
+          padding: '20px 24px',
+          boxSizing: 'border-box',
+          overflow: 'hidden',
+        }}
+      >
+
+        {/* TOP SECTION */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+
+          {/* LOGO */}
+          <motion.div {...fadeUp(0.1)} style={{
+            width: '72px', height: '72px', borderRadius: '50%',
+            border: '3px solid #FFD700',
+            background: '#C41230',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 0 0 4px rgba(255,215,0,0.2)',
+          }}>
+            <span style={{
+              fontFamily: 'Bangers', color: '#FFD700',
+              fontSize: '10px', textAlign: 'center', lineHeight: 1.3
+            }}>
+              ROLLS &<br/>BOWLS
+            </span>
+          </motion.div>
+
+          {/* NAME */}
+          <motion.h1 {...fadeUp(0.2)} style={{
+            fontFamily: 'Bangers', color: '#FFFFFF',
+            fontSize: '36px', letterSpacing: '2px',
+            textAlign: 'center', lineHeight: 1.15,
+            margin: 0, textShadow: '2px 2px 8px rgba(0,0,0,0.3)'
+          }}>
+            BOMB ROLLS<br/>& BOWLS
+          </motion.h1>
+
+          {/* TAGLINE */}
+          <motion.p {...fadeUp(0.3)} style={{
+            fontFamily: 'Poppins', fontStyle: 'italic',
+            color: '#FFD700', fontSize: '12px',
+            textAlign: 'center', margin: 0
+          }}>
+            Freshly Rolled. Boldly Bowled.
+          </motion.p>
+
+          {/* YELLOW DIVIDER */}
+          <div style={{
+            width: '40px', height: '2px',
+            background: '#FFD700', borderRadius: '2px'
+          }} />
+
+          {/* SOCIAL ICONS */}
+          <motion.div {...fadeUp(0.4)} style={{ display: 'flex', gap: '12px' }}>
+            {[
+              { Icon: FaInstagram, href: 'https://instagram.com' },
+              { Icon: FaFacebookF, href: 'https://facebook.com' },
+              { Icon: FaYoutube, href: 'https://youtube.com' },
+            ].map(({ Icon, href }, i) => (
+              <motion.a key={i} href={href} target="_blank" rel="noreferrer"
+                whileTap={{ scale: 0.88 }}
+                style={{
+                  width: '44px', height: '44px',
+                  borderRadius: '10px',
+                  border: '1.5px solid #FFD700',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#FFD700', fontSize: '18px',
+                  background: 'rgba(255,215,0,0.08)',
+                  textDecoration: 'none',
+                }}
+              >
+                <Icon />
+              </motion.a>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* EXPLORE MENU BUTTON */}
+        <motion.button
+          {...fadeUp(0.5)}
+          onClick={onExplore}
+          whileTap={{ scale: 0.96 }}
+          whileHover={{ scale: 1.02 }}
+          style={{
+            width: '100%', padding: '14px 0',
+            background: '#FFD700',
+            border: 'none', borderRadius: '50px',
+            color: '#8B0000', fontFamily: 'Poppins',
+            fontWeight: '800', fontSize: '14px',
+            letterSpacing: '2px', cursor: 'pointer',
+            display: 'flex', alignItems: 'center',
+            justifyContent: 'center', gap: '8px',
+            boxShadow: '0 4px 20px rgba(255,215,0,0.4)',
+          }}
+        >
+          <FaUtensils /> EXPLORE OUR MENU
+        </motion.button>
+
+        {/* BOTTOM SECTION */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', width: '100%' }}>
+
+          {/* ADDRESS */}
+          <motion.div {...fadeUp(0.6)} style={{ textAlign: 'center' }}>
+            <div style={{
+              display: 'inline-block',
+              border: '1.5px solid #FFD700',
+              borderRadius: '50px', padding: '3px 20px',
+              fontFamily: 'Poppins', fontWeight: '600',
+              fontSize: '10px', letterSpacing: '2px',
+              color: '#FFD700', marginBottom: '6px'
+            }}>
+              ADDRESS
+            </div>
+            <p style={{
+              fontFamily: 'Poppins', fontSize: '11px',
+              color: '#fff', lineHeight: '1.6', margin: 0
+            }}>
+              Shop No. 8, Trishul Commercial Complex,<br/>
+              Shiv Mandir Road, Ambernath East,<br/>
+              Maharashtra 421501
+            </p>
+          </motion.div>
+
+          {/* CONTACT */}
+          <motion.div {...fadeUp(0.7)} style={{ textAlign: 'center' }}>
+            <div style={{
+              display: 'inline-block',
+              border: '1.5px solid #FFD700',
+              borderRadius: '50px', padding: '3px 20px',
+              fontFamily: 'Poppins', fontWeight: '600',
+              fontSize: '10px', letterSpacing: '2px',
+              color: '#FFD700', marginBottom: '6px'
+            }}>
+              CONTACT
+            </div>
+            <p style={{ fontFamily: 'Poppins', fontSize: '12px', color: '#fff', margin: '0 0 2px' }}>
+              +91 6754567687
+            </p>
+            <a href="https://www.bombrollsandbowls.in"
+              style={{ fontFamily: 'Poppins', fontSize: '12px', color: '#FFD700', textDecoration: 'underline' }}>
+              www.bombrollsandbowls.in
+            </a>
+          </motion.div>
+
+          {/* POWERED BY */}
+          <motion.div {...fadeUp(0.8)} style={{
+            textAlign: 'center',
+            borderTop: '1px solid rgba(255,215,0,0.3)',
+            paddingTop: '8px', width: '100%'
+          }}>
+            <p style={{ fontFamily: 'Poppins', fontSize: '10px', color: 'rgba(255,255,255,0.45)', margin: '0 0 2px' }}>
+              Powered by
+            </p>
+            <p style={{ fontFamily: 'Poppins', fontWeight: '700', fontSize: '12px', color: '#FFD700', margin: 0, letterSpacing: '1px' }}>
+              VyuhX Technologies
+            </p>
+          </motion.div>
+
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+index.css:
+csshtml, body, #root {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #C41230;
+}

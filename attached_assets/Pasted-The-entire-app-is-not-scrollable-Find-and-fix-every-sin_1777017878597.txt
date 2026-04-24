@@ -1,0 +1,81 @@
+The entire app is not scrollable. Find and fix every single thing blocking scroll. Apply ALL of the following changes:
+ 
+=== STEP 1: FIX index.css or App.css (GLOBAL STYLES) ===
+Find the global CSS file and replace any existing html/body/#root styles with exactly this:
+ 
+html {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+ 
+body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+ 
+#root {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+ 
+=== STEP 2: FIX THE APP WRAPPER DIV ===
+Find the outermost wrapper div in App.jsx (or layout component).
+Remove or replace any of these properties if present:
+  REMOVE: height: 100vh
+  REMOVE: height: 100%
+  REMOVE: overflow: hidden
+  REMOVE: overflow-y: hidden
+  REMOVE: max-height: anything
+ 
+Replace with:
+  min-height: 100vh
+  overflow: visible
+  (keep max-width and centering styles as they are)
+ 
+=== STEP 3: FIX EVERY CONTAINER/PAGE COMPONENT ===
+Search the ENTIRE codebase for these patterns and fix each one:
+ 
+  overflow: hidden  →  only keep this on individual CARD elements (tiles), remove from everything else
+  overflow-y: hidden  →  remove entirely from all page/container/wrapper divs
+  height: 100vh  →  change to min-height: 100vh everywhere except the fixed header/nav
+  height: 100%  →  change to min-height: 100% on page containers
+  position: fixed  →  only allowed on the header and bottom nav bar — remove from everything else
+ 
+=== STEP 4: FIX THE MAIN SCROLL CONTAINER ===
+The div that wraps the scrollable content (below the header, above the bottom nav) must be:
+ 
+  overflow-y: auto        ← allows scrolling
+  overflow-x: hidden      ← prevents horizontal scroll
+  flex: 1                 ← grows to fill available space
+  padding-bottom: 80px    ← so content doesn't hide behind bottom nav
+ 
+If this container currently has height: 100vh, change it to:
+  height: calc(100dvh - [header height]px)
+  overflow-y: auto
+ 
+=== STEP 5: FIX TAILWIND IF BEING USED ===
+If the project uses Tailwind CSS, search for these classes and fix them:
+ 
+  overflow-hidden  →  remove from ALL divs EXCEPT individual card tiles
+  h-screen         →  change to min-h-screen on page wrappers
+  h-full           →  change to min-h-full on page containers
+  fixed            →  only keep on header and bottom nav, remove from all other elements
+ 
+=== STEP 6: CHECK BODY IN index.html ===
+Open index.html and make sure the <body> tag has NO inline style like:
+  style="overflow: hidden"  ← DELETE THIS if present
+  style="height: 100vh"     ← DELETE THIS if present
+ 
+=== WHAT MUST REMAIN FIXED (do not break these) ===
+- Header: position sticky, top 0, z-index 50
+- Bottom nav: position fixed, bottom 0, left 0, right 0, z-index 50
+- Individual tile/card components: overflow hidden is OK here only (for rounded corners)
+- All colors, fonts, layout design stays the same
+- All data, routing, and logic stays the same

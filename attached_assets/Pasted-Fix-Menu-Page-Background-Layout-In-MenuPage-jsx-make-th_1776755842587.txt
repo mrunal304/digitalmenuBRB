@@ -1,0 +1,129 @@
+Fix Menu Page Background & Layout
+
+In MenuPage.jsx, make these exact changes:
+
+1. BACKGROUND:
+Remove black background completely. Replace with:
+jsxstyle={{ background: '#FDF0EC', minHeight: '100vh' }}
+
+2. HEADER:
+jsx<div style={{
+  background: '#C41230',
+  padding: '14px 20px',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  position: 'sticky',
+  top: 0,
+  zIndex: 10
+}}>
+  <button onClick={() => setPage('home')}
+    style={{ background: 'none', border: '1.5px solid #FFD700',
+      borderRadius: '8px', color: '#FFD700',
+      width: '32px', height: '32px', cursor: 'pointer',
+      display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    ←
+  </button>
+  <div>
+    <h2 style={{ fontFamily: 'Bangers', color: '#fff',
+      fontSize: '22px', margin: 0, letterSpacing: '1px' }}>
+      Our Menu
+    </h2>
+    <p style={{ fontFamily: 'Poppins', color: '#FFD700',
+      fontSize: '11px', margin: 0 }}>
+      8 categories · 43 dishes
+    </p>
+  </div>
+</div>
+
+3. CATEGORY CARDS — list one after another vertically:
+Replace the grid with this vertical list:
+jsxconst categories = [
+  { name: 'Bomb Rolls', desc: 'Flavour-packed wraps, rolled to perfection', items: 6, emoji: '🌯', color: '#FFE5D0' },
+  { name: 'Bomb Bowls', desc: 'Nourishing bowls loaded with bold flavours', items: 6, emoji: '🥗', color: '#FFE5D0' },
+  { name: 'Bomb Panini', desc: 'Pressed to perfection, grilled and golden', items: 6, emoji: '🥪', color: '#FFE5D0' },
+  { name: 'Bomb Salads', desc: 'Fresh, flavour-full and guilt-free', items: 5, emoji: '🥙', color: '#FFE5D0' },
+  { name: 'Bomb Nachos', desc: 'Loaded, crunchy, outrageously good', items: 5, emoji: '🧀', color: '#FFE5D0' },
+  { name: 'Loaded Fries', desc: 'Crispy fries with over-the-top toppings', items: 5, emoji: '🍟', color: '#FFE5D0' },
+  { name: 'Quesadillas', desc: 'Crispy, melty, and ridiculously cheesy', items: 5, emoji: '🫓', color: '#FFE5D0' },
+];
+
+<div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+  {categories.map((cat, i) => (
+    <motion.div
+      key={i}
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: i * 0.08, duration: 0.4 }}
+      whileTap={{ scale: 0.98 }}
+      style={{
+        background: '#FFFFFF',
+        borderRadius: '14px',
+        padding: '16px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '14px',
+        boxShadow: '0 2px 12px rgba(196,18,48,0.08)',
+        border: '1px solid rgba(196,18,48,0.1)',
+        cursor: 'pointer',
+      }}
+    >
+      {/* EMOJI ICON BOX */}
+      <div style={{
+        width: '52px', height: '52px',
+        borderRadius: '12px',
+        background: '#FDF0EC',
+        display: 'flex', alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: '26px', flexShrink: 0,
+      }}>
+        {cat.emoji}
+      </div>
+
+      {/* TEXT */}
+      <div style={{ flex: 1 }}>
+        <p style={{ fontFamily: 'Bangers', fontSize: '18px',
+          color: '#1a1a1a', margin: '0 0 3px', letterSpacing: '1px' }}>
+          {cat.name}
+        </p>
+        <p style={{ fontFamily: 'Poppins', fontSize: '11px',
+          color: '#888', margin: '0 0 6px', lineHeight: 1.4 }}>
+          {cat.desc}
+        </p>
+        <span style={{ fontFamily: 'Poppins', fontSize: '11px',
+          fontWeight: '600', color: '#C41230' }}>
+          {cat.items} items
+        </span>
+      </div>
+
+      {/* ARROW */}
+      <div style={{ color: '#C41230', fontSize: '18px', flexShrink: 0 }}>›</div>
+
+    </motion.div>
+  ))}
+</div>
+
+4. FULL MenuPage.jsx structure:
+jsximport { motion } from "framer-motion";
+
+export default function MenuPage({ setPage }) {
+  const categories = [ ...array from above... ];
+
+  return (
+    <div style={{ background: '#FDF0EC', minHeight: '100vh',
+      maxWidth: '430px', margin: '0 auto' }}>
+
+      {/* STICKY RED HEADER */}
+      {/* ...header code from above... */}
+
+      {/* SCROLLABLE CATEGORY LIST */}
+      {/* ...cards list from above... */}
+
+    </div>
+  );
+}
+
+5. UPDATE App.jsx — pass setPage to MenuPage:
+jsx<MenuPage setPage={setPage} />
+And in back button:
+jsxonClick={() => setPage('home')}

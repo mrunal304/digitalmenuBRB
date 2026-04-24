@@ -1,0 +1,125 @@
+REPLIT PROMPT — Static Item Detail Page
+
+Add ItemDetailPage.jsx. When user clicks any dish it opens a beautiful static info page — no cart, no add to order, no checkboxes. Just show dish details nicely. Red/yellow brand theme throughout.
+
+FLOW:
+Dish Grid → Click any dish → ItemDetailPage
+Back button → goes back to dish grid
+
+PAGE SECTIONS:
+1. Food Image Area:
+
+Full width, height 220px, background #FDE8E0
+Large emoji centered (or real image if available)
+Back button top-left: white circle, red arrow
+HOT/SPECIAL badge bottom-left if applicable
+
+2. Item Info (white card):
+
+Item name: Bangers 26px #1a1a1a
+Description: Poppins 13px #888 with good line height
+Price: Poppins bold 20px #C41230
+Thin red divider line below
+
+3. "Pairs Well With" Section (white card):
+
+Heading: "Pairs Well With 🤝" — Bangers 18px #C41230
+Subtext: "Popular combinations" — Poppins 11px #888
+Horizontal scroll row of suggestion cards:
+
+Each card: emoji + name + price (display only, no selection)
+Style: white card, red border, cream bg on hover
+Just informational — no click/select needed
+
+
+
+4. "You May Also Like" Section:
+
+Show 2 other dishes from same category as cards
+Horizontal scroll
+Each card: emoji, name, price — tap opens that item's detail page
+
+5. Info Tags Row:
+
+Show simple pill tags like:
+
+🌶️ Spicy / 🌿 Veg / 🍗 Non-Veg
+based on item data
+
+
+
+
+NO BOTTOM BAR — replace with:
+jsx// Simple info footer inside page (not sticky)
+<div style={{
+  margin: '16px',
+  background: '#C41230',
+  borderRadius: '14px',
+  padding: '16px 20px',
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+}}>
+  <div>
+    <p style={{ fontFamily: 'Poppins', color: 'rgba(255,255,255,0.7)',
+      fontSize: '11px', margin: 0 }}>Price</p>
+    <p style={{ fontFamily: 'Bangers', color: '#FFD700',
+      fontSize: '28px', margin: 0 }}>₹{item.price}</p>
+  </div>
+  <div style={{ textAlign: 'right' }}>
+    <p style={{ fontFamily: 'Poppins', color: '#FFD700',
+      fontSize: '11px', margin: 0 }}>Available at</p>
+    <p style={{ fontFamily: 'Poppins', color: '#fff',
+      fontSize: '12px', fontWeight: '600', margin: 0 }}>
+      Ambernath East, MH
+    </p>
+  </div>
+</div>
+
+DATA STRUCTURE for each item:
+jsxconst items = {
+  'Bomb Rolls': [
+    {
+      id: 1,
+      name: 'Tikka Roll',
+      emoji: '🌯',
+      desc: 'Smoky tikka, mint chutney, crispy veggies',
+      price: 150,
+      isVeg: false,
+      isHot: true,
+      isSpecial: false,
+      pairsWith: [
+        { name: 'Bomb Salad', emoji: '🥗', price: 120 },
+        { name: 'Loaded Fries', emoji: '🍟', price: 130 },
+        { name: 'Masala Chaas', emoji: '🥛', price: 50 },
+      ]
+    },
+    // ... more items
+  ],
+  'Bomb Bowls': [
+    {
+      id: 1,
+      name: 'Achari Bowl',
+      emoji: '🥗',
+      desc: 'Tangy pickle-spiced filling, fresh herbs',
+      price: 160,
+      isVeg: true,
+      isHot: false,
+      isSpecial: false,
+      pairsWith: [
+        { name: 'Bomb Nachos', emoji: '🧀', price: 140 },
+        { name: 'Garlic Bread', emoji: '🥖', price: 80 },
+        { name: 'Cold Drink', emoji: '🥤', price: 50 },
+      ]
+    },
+    // ... more items
+  ],
+  // all other categories...
+}
+
+ANIMATIONS:
+
+Page slides up on open: initial={{ y: 50, opacity: 0 }}
+Info cards fade in staggered: delay: index * 0.1
+Pairs Well With cards slide in from right
+Back button tap: whileTap={{ scale: 0.9 }}

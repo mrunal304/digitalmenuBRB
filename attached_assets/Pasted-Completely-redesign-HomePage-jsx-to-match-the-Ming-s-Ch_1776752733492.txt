@@ -1,0 +1,222 @@
+Completely redesign HomePage.jsx to match the Ming's Chinese Cuisine card style (Image 2). Keep all Bomb Rolls & Bowls content but change the entire look to match that clean white card design. Follow every rule below exactly.
+
+DESIGN RULES:
+Background:
+
+Solid light peachy-cream color: #FDF0EC
+Add a very faint watermark pattern in background — use a repeating SVG or CSS pattern of subtle circular swirl shapes, opacity 0.06, color #CC0000
+NO blurred food image, NO red gradient
+
+Card:
+
+No separate card div needed — the whole page IS the card
+White background #FFFFFF or #FDF0EC
+Max width 420px, centered with margin: 0 auto
+height: 100dvh, overflow: hidden — no scroll ever
+
+Fonts:
+
+Logo text, restaurant name: Bangers
+Everything else: Poppins
+
+Colors:
+
+Primary accent: #CC0000 (red) — for logo circle, name, icons, button borders, links
+Background: #FDF0EC
+All text: dark #1a1a1a or red #CC0000
+NO yellow anywhere
+
+
+EXACT LAYOUT (top to bottom, fits in 100dvh):
+jsxexport default function HomePage({ onExplore }) {
+  return (
+    <div style={{
+      height: '100dvh',
+      overflow: 'hidden',
+      background: '#FDF0EC',
+      maxWidth: '420px',
+      margin: '0 auto',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'space-evenly',
+      padding: '0 24px',
+      position: 'relative',
+    }}>
+
+      {/* WATERMARK PATTERN BACKGROUND */}
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 0,
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23CC0000' stroke-width='1' opacity='0.07'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/svg%3E")`,
+        backgroundRepeat: 'repeat',
+      }} />
+
+      {/* ALL CONTENT */}
+      <div style={{ position: 'relative', zIndex: 1, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0' }}>
+
+        {/* 1. LOGO */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          style={{
+            width: '80px', height: '80px', borderRadius: '50%',
+            border: '3px solid #CC0000', background: '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 4px 16px rgba(204,0,0,0.15)',
+            marginBottom: '10px'
+          }}
+        >
+          <span style={{ fontFamily: 'Bangers', color: '#CC0000', fontSize: '11px', textAlign: 'center', lineHeight: 1.3 }}>
+            ROLLS &<br/>BOWLS
+          </span>
+        </motion.div>
+
+        {/* 2. RESTAURANT NAME */}
+        <motion.h1
+          initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          style={{ fontFamily: 'Bangers', fontSize: '38px', color: '#1a1a1a',
+            textAlign: 'center', letterSpacing: '2px', lineHeight: 1.2, margin: '0 0 6px' }}
+        >
+          BOMB ROLLS & BOWLS
+        </motion.h1>
+
+        {/* 3. TAGLINE */}
+        <motion.p
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          style={{ fontFamily: 'Poppins', fontStyle: 'italic', color: '#CC0000',
+            fontSize: '13px', textAlign: 'center', margin: '0 0 10px' }}
+        >
+          Freshly Rolled. Boldly Bowled.
+        </motion.p>
+
+        {/* THIN DIVIDER */}
+        <div style={{ width: '40px', height: '2px', background: '#CC0000', borderRadius: '2px', marginBottom: '14px' }} />
+
+        {/* 4. SOCIAL ICONS */}
+        <motion.div
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          style={{ display: 'flex', gap: '14px', marginBottom: '14px' }}
+        >
+          {[
+            { icon: <FaInstagram />, href: 'https://instagram.com' },
+            { icon: <FaFacebookF />, href: 'https://facebook.com' },
+            { icon: <FaYoutube />, href: 'https://youtube.com' },
+          ].map((item, i) => (
+            <motion.a key={i} href={item.href} target="_blank" rel="noreferrer"
+              whileTap={{ scale: 0.9 }}
+              style={{
+                width: '48px', height: '48px', borderRadius: '12px',
+                border: '1.5px solid #CC0000', display: 'flex',
+                alignItems: 'center', justifyContent: 'center',
+                color: '#CC0000', fontSize: '18px',
+                background: '#fff', transition: 'all 0.2s'
+              }}
+            >
+              {item.icon}
+            </motion.a>
+          ))}
+        </motion.div>
+
+        {/* 5. EXPLORE MENU BUTTON */}
+        <motion.button
+          onClick={onExplore}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          whileTap={{ scale: 0.97 }}
+          style={{
+            width: '100%', padding: '14px 0',
+            border: '2px solid #CC0000', borderRadius: '50px',
+            background: 'transparent', color: '#CC0000',
+            fontFamily: 'Poppins', fontWeight: '700',
+            fontSize: '14px', letterSpacing: '2px',
+            display: 'flex', alignItems: 'center',
+            justifyContent: 'center', gap: '8px',
+            cursor: 'pointer', marginBottom: '14px',
+            transition: 'all 0.3s'
+          }}
+          onMouseEnter={e => { e.target.style.background = '#CC0000'; e.target.style.color = '#fff'; }}
+          onMouseLeave={e => { e.target.style.background = 'transparent'; e.target.style.color = '#CC0000'; }}
+        >
+          <FaUtensils /> EXPLORE OUR MENU
+        </motion.button>
+
+        {/* 6. ADDRESS — pill label + text */}
+        <motion.div
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+          style={{ width: '100%', textAlign: 'center', marginBottom: '10px' }}
+        >
+          <div style={{
+            display: 'inline-block', border: '1.5px solid #CC0000',
+            borderRadius: '50px', padding: '4px 24px',
+            fontFamily: 'Poppins', fontWeight: '600',
+            fontSize: '11px', letterSpacing: '2px',
+            color: '#CC0000', marginBottom: '8px'
+          }}>
+            ADDRESS
+          </div>
+          <p style={{ fontFamily: 'Poppins', fontSize: '12px', color: '#555',
+            lineHeight: '1.6', margin: 0 }}>
+            Shop No. 8, Trishul Commercial Complex,<br/>
+            Shiv Mandir Road, Ambernath East,<br/>
+            Maharashtra 421501
+          </p>
+        </motion.div>
+
+        {/* 7. CONTACT — pill label + details */}
+        <motion.div
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
+          style={{ width: '100%', textAlign: 'center', marginBottom: '10px' }}
+        >
+          <div style={{
+            display: 'inline-block', border: '1.5px solid #CC0000',
+            borderRadius: '50px', padding: '4px 24px',
+            fontFamily: 'Poppins', fontWeight: '600',
+            fontSize: '11px', letterSpacing: '2px',
+            color: '#CC0000', marginBottom: '8px'
+          }}>
+            CONTACT
+          </div>
+          <p style={{ fontFamily: 'Poppins', fontSize: '13px', color: '#333', margin: '0 0 2px' }}>
+            +91 6754567687
+          </p>
+          <a href="https://www.bombrollsandbowls.in"
+            style={{ fontFamily: 'Poppins', fontSize: '13px', color: '#CC0000',
+              textDecoration: 'underline' }}>
+            www.bombrollsandbowls.in
+          </a>
+        </motion.div>
+
+        {/* 8. POWERED BY */}
+        <motion.div
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
+          style={{ textAlign: 'center', borderTop: '1px solid #eee',
+            paddingTop: '10px', width: '100%' }}
+        >
+          <p style={{ fontFamily: 'Poppins', fontSize: '11px', color: '#aaa', margin: '0 0 2px' }}>
+            Developed By
+          </p>
+          <p style={{ fontFamily: 'Poppins', fontWeight: '700', fontSize: '12px',
+            color: '#CC0000', margin: 0, letterSpacing: '1px' }}>
+            VyuhX Technologies
+          </p>
+        </motion.div>
+
+      </div>
+    </div>
+  );
+}
+
+ALSO UPDATE index.css:
+csshtml, body, #root {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #FDF0EC;
+}

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-red: #C0181A;
+    --brand-orange: #E8420D;
+    --brand-gold: #F5B800;
+    --brand-dark: #0D0000;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    background: #FDF0EC;
+  }
+
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    background: #FDF0EC;
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    background: #FDF0EC;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FDF0EC;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C41230;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+
+  .text-gold {
+    color: #F5B800;
+  }
+
+  .bg-brand-red {
+    background-color: #C0181A;
+  }
+
+  .border-gold {
+    border-color: #F5B800;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(245, 184, 0, 0.4), 0 0 40px rgba(245, 184, 0, 0.15);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 24px rgba(192, 24, 26, 0.5);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}

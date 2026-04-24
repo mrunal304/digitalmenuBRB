@@ -1,0 +1,143 @@
+REPLIT PROMPT — Apply Consistent Red/Yellow Theme Across All Pages
+
+Apply the same red and yellow brand theme consistently across the entire project. Every page must follow the same design language. No black backgrounds anywhere.
+
+GLOBAL THEME RULES (apply everywhere):
+Page background:     #FDF0EC (light cream/orange)
+Primary red:         #C41230
+Accent yellow:       #FFD700
+Card background:     #FFFFFF
+Card border:         1px solid rgba(196,18,48,0.12)
+Card shadow:         0 2px 12px rgba(196,18,48,0.08)
+Card border radius:  14px
+Header background:   #C41230
+Header text:         #FFFFFF
+Header subtitle:     #FFD700
+Body text primary:   #1a1a1a
+Body text secondary: #888888
+Price color:         #C41230
+Badge HOT:           background #C41230, text #fff
+Badge SPECIAL:       background #FFD700, text #8B0000
+Font heading:        Bangers
+Font body:           Poppins
+
+FIX EVERY PAGE:
+1. All page wrappers — replace black with:
+jsxstyle={{
+  background: '#FDF0EC',
+  minHeight: '100vh',
+  width: '100%',
+  maxWidth: '430px',
+  margin: '0 auto'
+}}
+2. All headers — replace dark with:
+jsxstyle={{
+  background: '#C41230',
+  padding: '14px 20px',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  position: 'sticky',
+  top: 0,
+  zIndex: 10
+}}
+3. Back button — replace dark with:
+jsxstyle={{
+  background: 'transparent',
+  border: '1.5px solid #FFD700',
+  borderRadius: '8px',
+  color: '#FFD700',
+  width: '32px',
+  height: '32px',
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: '16px'
+}}
+4. All dish/item cards — replace dark with:
+jsxstyle={{
+  background: '#FFFFFF',
+  borderRadius: '14px',
+  border: '1px solid rgba(196,18,48,0.12)',
+  boxShadow: '0 2px 12px rgba(196,18,48,0.08)',
+  overflow: 'hidden',
+  cursor: 'pointer'
+}}
+5. Dish image box inside card — replace dark with:
+jsxstyle={{
+  background: '#FDF0EC',
+  width: '100%',
+  height: '140px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: '56px'
+}}
+6. HOT badge:
+jsxstyle={{
+  background: '#C41230',
+  color: '#fff',
+  fontFamily: 'Poppins',
+  fontSize: '10px',
+  fontWeight: '700',
+  padding: '3px 10px',
+  borderRadius: '50px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '4px'
+}}
+7. SPECIAL badge:
+jsxstyle={{
+  background: '#FFD700',
+  color: '#8B0000',
+  fontFamily: 'Poppins',
+  fontSize: '10px',
+  fontWeight: '700',
+  padding: '3px 10px',
+  borderRadius: '50px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '4px'
+}}
+8. Dish name:
+jsxstyle={{
+  fontFamily: 'Bangers',
+  fontSize: '18px',
+  color: '#1a1a1a',
+  letterSpacing: '1px',
+  margin: '6px 0 4px'
+}}
+9. Dish description:
+jsxstyle={{
+  fontFamily: 'Poppins',
+  fontSize: '11px',
+  color: '#888',
+  lineHeight: '1.5',
+  margin: '0 0 6px'
+}}
+10. Price:
+jsxstyle={{
+  fontFamily: 'Poppins',
+  fontWeight: '700',
+  fontSize: '15px',
+  color: '#C41230',
+  margin: 0
+}}
+
+ALSO UPDATE index.css:
+css@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #FDF0EC;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}

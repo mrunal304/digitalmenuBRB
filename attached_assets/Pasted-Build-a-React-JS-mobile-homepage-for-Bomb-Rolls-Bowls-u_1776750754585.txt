@@ -1,0 +1,285 @@
+Build a React JS mobile homepage for Bomb Rolls & Bowls using Tailwind CSS + Framer Motion + React Icons. This is a QR code digital menu landing page — user scans QR, sees this page first, clicks Explore Menu to go to the menu page.
+
+STEP 1 — INSTALL
+bashnpm install framer-motion react-icons
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+Add to index.html <head>:
+html<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+STEP 2 — tailwind.config.js
+jsexport default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        bangers: ["Bangers", "cursive"],
+        poppins: ["Poppins", "sans-serif"],
+      },
+      colors: {
+        brandRed: "#CC0000",
+        darkRed: "#7A0000",
+        deepRed: "#8B0000",
+        brandYellow: "#FFD700",
+      },
+    },
+  },
+  plugins: [],
+}
+
+STEP 3 — App.jsx
+The app has 2 states:
+
+page = "home" → shows HomePage
+page = "menu" → shows MenuPage (just a placeholder for now)
+
+When user clicks Explore Our Menu:
+
+Logo spins 360° and scales up filling the screen
+Then fades out and MenuPage fades in
+
+jsximport { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import HomePage from "./HomePage";
+import MenuPage from "./MenuPage";
+
+export default function App() {
+  const [page, setPage] = useState("home");
+  const [transitioning, setTransitioning] = useState(false);
+
+  const handleExploreClick = () => {
+    setTransitioning(true);
+    setTimeout(() => {
+      setTransitioning(false);
+      setPage("menu");
+    }, 1800);
+  };
+
+  return (
+    <div className="relative w-full h-screen overflow-hidden bg-black">
+
+      {/* LOGO SPIN TRANSITION OVERLAY */}
+      <AnimatePresence>
+        {transitioning && (
+          <motion.div
+            className="absolute inset-0 z-50 flex items-center justify-center bg-black"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <motion.div
+              initial={{ rotate: 0, scale: 1, opacity: 1 }}
+              animate={{ rotate: 720, scale: 6, opacity: 0 }}
+              transition={{ duration: 1.6, ease: "easeInOut" }}
+              className="w-24 h-24 rounded-full bg-brandRed border-4 border-brandYellow flex items-center justify-center"
+            >
+              <span className="font-bangers text-white text-xs text-center leading-tight px-1">
+                ROLLS &<br />BOWLS
+              </span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* PAGE CONTENT */}
+      <AnimatePresence mode="wait">
+        {page === "home" ? (
+          <motion.div
+            key="home"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="w-full h-full"
+          >
+            <HomePage onExplore={handleExploreClick} />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="w-full h-full"
+          >
+            <MenuPage />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+    </div>
+  );
+}
+
+STEP 4 — HomePage.jsx
+jsximport { motion } from "framer-motion";
+import {
+  FaInstagram, FaFacebookF, FaYoutube,
+  FaUtensils, FaMapMarkerAlt, FaPhone
+} from "react-icons/fa";
+
+export default function HomePage({ onExplore }) {
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 20 },
+    show: (i) => ({
+      opacity: 1, y: 0,
+      transition: { delay: i * 0.12, duration: 0.5 }
+    })
+  };
+
+  return (
+    <div className="relative w-full h-screen overflow-hidden flex flex-col items-center justify-between py-8 px-6">
+
+      {/* BACKGROUND — blurred food image with red overlay */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600"
+          alt="bg"
+          className="w-full h-full object-cover"
+          style={{ filter: "blur(6px) brightness(0.4)", transform: "scale(1.1)" }}
+        />
+        <div className="absolute inset-0 bg-brandRed opacity-70" />
+      </div>
+
+      {/* ALL CONTENT ABOVE BG */}
+      <div className="relative z-10 w-full flex flex-col items-center justify-between h-full">
+
+        {/* TOP SECTION — Logo + Name */}
+        <div className="flex flex-col items-center">
+
+          {/* LOGO CIRCLE */}
+          <motion.div
+            custom={0} variants={fadeUp} initial="hidden" animate="show"
+            className="w-20 h-20 rounded-full bg-brandRed border-4 border-brandYellow shadow-lg flex items-center justify-center mt-2"
+          >
+            <span className="font-bangers text-white text-xs text-center leading-tight px-1">
+              ROLLS &<br />BOWLS
+            </span>
+          </motion.div>
+
+          {/* NAME */}
+          <motion.h1
+            custom={1} variants={fadeUp} initial="hidden" animate="show"
+            className="font-bangers text-white text-4xl tracking-wide text-center mt-3 leading-tight drop-shadow-lg"
+          >
+            BOMB ROLLS<br />& BOWLS
+          </motion.h1>
+
+          {/* TAGLINE */}
+          <motion.p
+            custom={2} variants={fadeUp} initial="hidden" animate="show"
+            className="font-poppins italic text-brandYellow text-sm text-center mt-1 font-medium"
+          >
+            Freshly Rolled. Boldly Bowled.
+          </motion.p>
+
+          {/* YELLOW LINE DIVIDER */}
+          <motion.div
+            custom={3} variants={fadeUp} initial="hidden" animate="show"
+            className="w-12 h-0.5 bg-brandYellow rounded-full mt-3"
+          />
+
+          {/* SOCIAL ICONS */}
+          <motion.div
+            custom={4} variants={fadeUp} initial="hidden" animate="show"
+            className="flex gap-4 mt-5"
+          >
+            {[
+              { icon: <FaInstagram />, href: "https://instagram.com" },
+              { icon: <FaFacebookF />, href: "https://facebook.com" },
+              { icon: <FaYoutube />, href: "https://youtube.com" },
+            ].map((item, i) => (
+              <motion.a
+                key={i}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                whileTap={{ scale: 0.88 }}
+                className="w-11 h-11 rounded-xl border-2 border-brandYellow flex items-center justify-center text-brandYellow text-lg hover:bg-brandYellow hover:text-deepRed transition-all duration-200"
+              >
+                {item.icon}
+              </motion.a>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* MIDDLE — Explore Button */}
+        <motion.div
+          custom={5} variants={fadeUp} initial="hidden" animate="show"
+          className="w-full"
+        >
+          <motion.button
+            onClick={onExplore}
+            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03 }}
+            className="w-full bg-brandYellow text-deepRed font-poppins font-bold text-base tracking-widest rounded-full py-4 flex items-center justify-center gap-2 shadow-lg"
+          >
+            <FaUtensils />
+            EXPLORE OUR MENU
+          </motion.button>
+        </motion.div>
+
+        {/* BOTTOM — Address + Contact + Footer */}
+        <div className="w-full flex flex-col items-center gap-3">
+
+          {/* ADDRESS */}
+          <motion.div
+            custom={6} variants={fadeUp} initial="hidden" animate="show"
+            className="flex items-start gap-2 text-center"
+          >
+            <FaMapMarkerAlt className="text-brandYellow mt-0.5 shrink-0" />
+            <p className="font-poppins text-white text-xs leading-relaxed">
+              Shop No. 8, Trishul Commercial Complex,<br />
+              Shiv Mandir Road, Ambernath East,<br />
+              Maharashtra 421501
+            </p>
+          </motion.div>
+
+          {/* CONTACT */}
+          <motion.div
+            custom={7} variants={fadeUp} initial="hidden" animate="show"
+            className="flex items-center gap-2"
+          >
+            <FaPhone className="text-brandYellow text-sm" />
+            <p className="font-poppins text-white text-sm font-semibold">
+              +91 6754567687
+            </p>
+          </motion.div>
+
+          {/* POWERED BY */}
+          <motion.div
+            custom={8} variants={fadeUp} initial="hidden" animate="show"
+            className="text-center"
+          >
+            <p className="font-poppins text-white/50 text-xs">Powered by</p>
+            <p className="font-poppins font-bold text-brandYellow text-xs tracking-wide">
+              VyuhX Technologies
+            </p>
+          </motion.div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
+
+STEP 5 — MenuPage.jsx
+jsxexport default function MenuPage() {
+  return (
+    <div className="w-full h-screen bg-white flex items-center justify-center">
+      <h1 className="text-2xl font-bold text-red-700">Menu Page Coming Here</h1>
+    </div>
+  );
+}
+(Replace this with your actual menu page later)
+
+KEY POINTS:
+
+No scrolling — everything fits in h-screen fixed layout
+Background = blurred food photo + red overlay (replace Unsplash URL with your own food photo)
+Logo spin animation plays on Explore Menu click — logo spins 720° and zooms to fill screen, then menu page fades in
+Staggered entrance animations — each element fades up one by one on load
+Replace social media links with real URLs
+Replace food image URL with your actual restaurant photo

@@ -1,0 +1,559 @@
+Define all dish data in one single file menuData.js. Every dish has its own exact customization options — no generic/manual options. Only what that specific dish actually offers.
+
+src/menuData.js — Complete Data File:
+jsexport const menuData = {
+  "Bomb Rolls": [
+    {
+      id: 1,
+      name: "Paneer Roll",
+      emoji: "🌯",
+      price: 159,
+      desc: "Soft paneer chunks tossed in spicy masala, wrapped in a grilled roti",
+      hot: false,
+      special: true,
+      customise: {
+        title: "Customise your Roll",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular Spice", price: 0 },
+          { id: 2, name: "Extra Spicy", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Paneer", price: 30 },
+          { id: 2, name: "Extra Sauce", price: 15 },
+          { id: 3, name: "Extra Veggies", price: 20 },
+          { id: 4, name: "Extra Cheese", price: 25 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Bomb Salad", price: 49 },
+          { id: 2, name: "Loaded Fries", price: 59 },
+          { id: 3, name: "Masala Nachos", price: 69 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Masala Chaas", price: 39 },
+          { id: 2, name: "Fresh Lime Soda", price: 49 },
+        ]
+      }
+    },
+
+    {
+      id: 2,
+      name: "Achari Roll",
+      emoji: "🌯",
+      price: 169,
+      desc: "Tangy achari flavoured veggies wrapped in grilled roti",
+      hot: true,
+      special: false,
+      customise: {
+        title: "Customise your Roll",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular Spice", price: 0 },
+          { id: 2, name: "Extra Spicy", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Achari Masala", price: 20 },
+          { id: 2, name: "Extra Sauce", price: 15 },
+          { id: 3, name: "Extra Veggies", price: 20 },
+          { id: 4, name: "Extra Cheese", price: 25 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Bomb Salad", price: 49 },
+          { id: 2, name: "Loaded Fries", price: 59 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Masala Chaas", price: 39 },
+          { id: 2, name: "Fresh Lime Soda", price: 49 },
+        ]
+      }
+    },
+
+    {
+      id: 3,
+      name: "Mexican Roll",
+      emoji: "🌯",
+      price: 179,
+      desc: "Salsa, beans, sour cream and veggies in a grilled roti",
+      hot: false,
+      special: true,
+      customise: {
+        title: "Customise your Roll",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular Spice", price: 0 },
+          { id: 2, name: "Extra Spicy", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Salsa", price: 20 },
+          { id: 2, name: "Extra Sour Cream", price: 25 },
+          { id: 3, name: "Extra Beans", price: 20 },
+          { id: 4, name: "Extra Cheese", price: 25 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Bomb Nachos", price: 69 },
+          { id: 2, name: "Loaded Fries", price: 59 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Fresh Lime Soda", price: 49 },
+          { id: 2, name: "Masala Chaas", price: 39 },
+        ]
+      }
+    },
+  ],
+
+  "Bomb Bowls": [
+    {
+      id: 4,
+      name: "Achari Bowl",
+      emoji: "🥣",
+      price: 179,
+      desc: "Tangy achari veggies served on steamed rice",
+      hot: true,
+      special: false,
+      customise: {
+        title: "Customise your Bowl",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular Spice", price: 0 },
+          { id: 2, name: "Extra Spicy", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Achari Gravy", price: 25 },
+          { id: 2, name: "Extra Rice", price: 20 },
+          { id: 3, name: "Extra Veggies", price: 20 },
+          { id: 4, name: "Extra Raita", price: 25 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Bomb Salad", price: 49 },
+          { id: 2, name: "Masala Papad", price: 29 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Masala Chaas", price: 39 },
+          { id: 2, name: "Fresh Lime Soda", price: 49 },
+        ]
+      }
+    },
+
+    {
+      id: 5,
+      name: "Mexican Bowl",
+      emoji: "🥗",
+      price: 189,
+      desc: "Beans, salsa, sour cream on a bed of rice",
+      hot: false,
+      special: true,
+      customise: {
+        title: "Customise your Bowl",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular Spice", price: 0 },
+          { id: 2, name: "Extra Spicy", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Salsa", price: 20 },
+          { id: 2, name: "Extra Sour Cream", price: 25 },
+          { id: 3, name: "Extra Beans", price: 20 },
+          { id: 4, name: "Extra Rice", price: 20 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Bomb Nachos", price: 69 },
+          { id: 2, name: "Bomb Salad", price: 49 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Fresh Lime Soda", price: 49 },
+          { id: 2, name: "Masala Chaas", price: 39 },
+        ]
+      }
+    },
+  ],
+
+  "Bomb Panini": [
+    {
+      id: 6,
+      name: "Veggie Panini",
+      emoji: "🥪",
+      price: 149,
+      desc: "Grilled panini loaded with fresh veggies and cheese",
+      hot: false,
+      special: false,
+      customise: {
+        title: "Customise your Panini",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular", price: 0 },
+          { id: 2, name: "Extra Toasted", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Cheese", price: 25 },
+          { id: 2, name: "Extra Veggies", price: 20 },
+          { id: 3, name: "Extra Butter", price: 15 },
+          { id: 4, name: "Extra Sauce", price: 15 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Loaded Fries", price: 59 },
+          { id: 2, name: "Bomb Salad", price: 49 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Cold Coffee", price: 59 },
+          { id: 2, name: "Fresh Lime Soda", price: 49 },
+        ]
+      }
+    },
+  ],
+
+  "Bomb Salads": [
+    {
+      id: 7,
+      name: "Bomb Greek Salad",
+      emoji: "🥗",
+      price: 139,
+      desc: "Olives, feta, cucumber, tomatoes in herb dressing",
+      hot: false,
+      special: false,
+      customise: {
+        title: "Choose your Dressing",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Herb Dressing", price: 0 },
+          { id: 2, name: "Lemon Vinaigrette", price: 0 },
+          { id: 3, name: "Honey Mustard", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Feta Cheese", price: 30 },
+          { id: 2, name: "Extra Olives", price: 20 },
+          { id: 3, name: "Extra Croutons", price: 15 },
+        ]
+      },
+      sides: null,
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Fresh Lime Soda", price: 49 },
+          { id: 2, name: "Masala Chaas", price: 39 },
+        ]
+      }
+    },
+  ],
+
+  "Bomb Nachos": [
+    {
+      id: 8,
+      name: "Loaded Nachos",
+      emoji: "🧀",
+      price: 159,
+      desc: "Crispy nachos loaded with cheese, salsa and jalapenos",
+      hot: true,
+      special: false,
+      customise: {
+        title: "Choose Spice Level",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Mild", price: 0 },
+          { id: 2, name: "Medium", price: 0 },
+          { id: 3, name: "Hot", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Cheese", price: 25 },
+          { id: 2, name: "Extra Salsa", price: 20 },
+          { id: 3, name: "Extra Jalapenos", price: 15 },
+          { id: 4, name: "Extra Sour Cream", price: 25 },
+        ]
+      },
+      sides: null,
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Fresh Lime Soda", price: 49 },
+          { id: 2, name: "Cold Coffee", price: 59 },
+        ]
+      }
+    },
+  ],
+
+  "Loaded Fries": [
+    {
+      id: 9,
+      name: "Peri Peri Fries",
+      emoji: "🍟",
+      price: 129,
+      desc: "Crispy fries tossed in peri peri seasoning",
+      hot: true,
+      special: false,
+      customise: {
+        title: "Choose Spice Level",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Mild Peri Peri", price: 0 },
+          { id: 2, name: "Hot Peri Peri", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Peri Peri Seasoning", price: 15 },
+          { id: 2, name: "Cheese Dip", price: 29 },
+          { id: 3, name: "Sriracha Dip", price: 25 },
+        ]
+      },
+      sides: null,
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Cold Coffee", price: 59 },
+          { id: 2, name: "Fresh Lime Soda", price: 49 },
+        ]
+      }
+    },
+  ],
+
+  "Quesadillas": [
+    {
+      id: 10,
+      name: "Cheese Quesadilla",
+      emoji: "🫓",
+      price: 149,
+      desc: "Crispy grilled quesadilla loaded with melted cheese",
+      hot: false,
+      special: false,
+      customise: {
+        title: "Customise your Quesadilla",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Regular", price: 0 },
+          { id: 2, name: "Extra Crispy", price: 0 },
+        ]
+      },
+      extras: {
+        title: "Add Extras",
+        subtitle: "Select up to 3 options",
+        max: 3,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Extra Cheese", price: 25 },
+          { id: 2, name: "Extra Veggies", price: 20 },
+          { id: 3, name: "Salsa Dip", price: 20 },
+          { id: 4, name: "Sour Cream", price: 25 },
+        ]
+      },
+      sides: {
+        title: "Add your Sides",
+        subtitle: "Select up to 2 options",
+        max: 2,
+        type: "checkbox",
+        options: [
+          { id: 1, name: "Bomb Salad", price: 49 },
+          { id: 2, name: "Loaded Fries", price: 59 },
+        ]
+      },
+      drinks: {
+        title: "Add your Drink",
+        subtitle: "Select up to 1 option",
+        max: 1,
+        type: "radio",
+        options: [
+          { id: 1, name: "Cold Coffee", price: 59 },
+          { id: 2, name: "Masala Chaas", price: 39 },
+        ]
+      }
+    },
+  ],
+};
+
+ItemDetailPage.jsx — Render sections dynamically from dish data:
+jsx// For each dish, only render sections that exist (not null)
+// sections = [item.customise, item.extras, item.sides, item.drinks].filter(Boolean)
+
+const [selections, setSelections] = useState({});
+
+const handleSelect = (sectionTitle, optionId, type, max) => {
+  setSelections(prev => {
+    const current = prev[sectionTitle] || [];
+    if (type === 'radio') {
+      return { ...prev, [sectionTitle]: [optionId] };
+    }
+    if (current.includes(optionId)) {
+      return { ...prev, [sectionTitle]: current.filter(x => x !== optionId) };
+    }
+    if (current.length < max) {
+      return { ...prev, [sectionTitle]: [...current, optionId] };
+    }
+    return prev;
+  });
+};
+
+// Total price calc
+const allSections = [item.customise, item.extras, item.sides, item.drinks].filter(Boolean);
+const addonsTotal = allSections.reduce((total, section) => {
+  const selected = selections[section.title] || [];
+  return total + section.options
+    .filter(opt => selected.includes(opt.id))
+    .reduce((sum, opt) => sum + (opt.price || 0), 0);
+}, 0);
+const totalPrice = item.price * quantity + addonsTotal;
+
+// Render each section only if it exists on the dish
+{allSections.map(section => (
+  <Section key={section.title} title={section.title} subtitle={section.subtitle}>
+    {section.options.map(opt => (
+      <OptionRow
+        key={opt.id}
+        option={opt}
+        type={section.type}
+        selected={(selections[section.title] || []).includes(opt.id)}
+        onSelect={() => handleSelect(section.title, opt.id, section.type, section.max)}
+      />
+    ))}
+  </Section>
+))}
