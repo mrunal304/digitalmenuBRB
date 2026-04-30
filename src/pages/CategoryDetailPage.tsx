@@ -8,41 +8,45 @@ interface Props {
   onSelectDish?: (dish: Dish) => void;
 }
 
-const RED = '#C41230';
-const YELLOW = '#FFD700';
-const CREAM = '#FDF0EC';
+const BRICK = '#8B2020';
+const CREAM = '#FAF8F4';
+const WHITE = '#FFFFFF';
+const CHARCOAL = '#1A1710';
+const GRAY = '#6B6350';
+const STONE = '#E0DDD6';
+
+const HEAD = "'Playfair Display', Georgia, serif";
+const BODY = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: 'easeOut' } },
 };
 
 export default function CategoryDetailPage({ category, onBack, onSelectDish }: Props) {
-  const isSpecial = category.isSpecial;
-
   return (
     <motion.div
-      initial={{ opacity: 0, x: 40 }}
+      initial={{ opacity: 0, x: 30 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -40 }}
-      transition={{ duration: 0.35, ease: 'easeOut' }}
+      exit={{ opacity: 0, x: -30 }}
+      transition={{ duration: 0.32, ease: 'easeOut' }}
       style={{
         background: CREAM,
         minHeight: '100vh',
         maxWidth: 430,
         margin: '0 auto',
-        fontFamily: "'Poppins', sans-serif",
+        fontFamily: BODY,
       }}
     >
-      {/* Sticky red header */}
+      {/* Sticky white header */}
       <div
         style={{
-          background: RED,
+          background: WHITE,
           padding: '14px 20px',
           display: 'flex',
           alignItems: 'center',
@@ -50,19 +54,20 @@ export default function CategoryDetailPage({ category, onBack, onSelectDish }: P
           position: 'sticky',
           top: 0,
           zIndex: 10,
-          boxShadow: '0 2px 12px rgba(196,18,48,0.25)',
+          borderBottom: `1px solid ${STONE}`,
         }}
       >
         <motion.button
           whileTap={{ scale: 0.9 }}
           onClick={onBack}
+          aria-label="Back"
           style={{
-            background: 'none',
-            border: `1.5px solid ${YELLOW}`,
+            background: 'transparent',
+            border: `1px solid ${STONE}`,
             borderRadius: 8,
-            color: YELLOW,
-            width: 32,
-            height: 32,
+            color: CHARCOAL,
+            width: 34,
+            height: 34,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -75,27 +80,25 @@ export default function CategoryDetailPage({ category, onBack, onSelectDish }: P
         <div style={{ minWidth: 0, flex: 1 }}>
           <h2
             style={{
-              fontFamily: "'Bangers', cursive",
-              color: '#fff',
-              fontSize: 22,
+              fontFamily: HEAD,
+              color: CHARCOAL,
+              fontSize: 19,
               margin: 0,
-              letterSpacing: 1,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
+              fontWeight: 600,
+              letterSpacing: '0.01em',
             }}
           >
-            <span style={{ fontSize: 20 }}>{category.emoji}</span>
             {category.name}
           </h2>
           <p
             style={{
-              color: YELLOW,
-              fontSize: 11,
-              margin: 0,
+              color: GRAY,
+              fontSize: 11.5,
+              margin: '1px 0 0',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
+              fontWeight: 400,
             }}
           >
             {category.description}
@@ -103,16 +106,40 @@ export default function CategoryDetailPage({ category, onBack, onSelectDish }: P
         </div>
       </div>
 
+      {/* Section label */}
+      <div style={{ padding: '14px 16px 6px' }}>
+        <span
+          style={{
+            display: 'inline-block',
+            fontFamily: BODY,
+            fontWeight: 600,
+            fontSize: 11,
+            color: GRAY,
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            borderBottom: `1.5px solid ${BRICK}`,
+            paddingBottom: 4,
+          }}
+        >
+          {category.dishes.length} {category.dishes.length === 1 ? 'Dish' : 'Dishes'}
+        </span>
+      </div>
+
       {/* Dish list */}
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}
+        style={{ padding: '0 16px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}
       >
-        {category.dishes.map(dish => (
-          <motion.div key={dish.id} variants={item} onClick={() => onSelectDish?.(dish)} style={{ cursor: 'pointer' }}>
-            <DishCard dish={dish} isSpecialCat={isSpecial} />
+        {category.dishes.map((dish) => (
+          <motion.div
+            key={dish.id}
+            variants={item}
+            onClick={() => onSelectDish?.(dish)}
+            style={{ cursor: 'pointer' }}
+          >
+            <DishCard dish={dish} />
           </motion.div>
         ))}
       </motion.div>
@@ -120,60 +147,43 @@ export default function CategoryDetailPage({ category, onBack, onSelectDish }: P
       <p
         style={{
           textAlign: 'center',
-          color: '#b08a82',
+          color: GRAY,
           fontSize: 11,
-          padding: '8px 16px 24px',
+          padding: '4px 16px 24px',
           margin: 0,
+          fontWeight: 400,
         }}
       >
-        * Customisations available on request &middot; Prices include taxes
+        Customisations available on request &middot; Prices include taxes
       </p>
     </motion.div>
   );
 }
 
-function DishCard({ dish, isSpecialCat }: { dish: Dish; isSpecialCat?: boolean }) {
-  const highlight = isSpecialCat || dish.isSpecial;
+function DishCard({ dish }: { dish: Dish }) {
   return (
     <motion.div
-      whileTap={{ scale: 0.98 }}
-      whileHover={{ y: -2, boxShadow: '0 6px 18px rgba(196,18,48,0.14)' }}
+      whileTap={{ scale: 0.985 }}
       style={{
-        background: '#FFFFFF',
-        borderRadius: 14,
-        padding: 16,
+        background: WHITE,
+        borderRadius: 10,
+        padding: 14,
         display: 'flex',
         alignItems: 'flex-start',
         gap: 14,
-        boxShadow: '0 2px 12px rgba(196,18,48,0.08)',
-        border: highlight ? `1.5px solid ${YELLOW}` : '1px solid rgba(196,18,48,0.1)',
+        border: `1px solid ${STONE}`,
       }}
     >
-      <div
-        style={{
-          width: 56,
-          height: 56,
-          borderRadius: 12,
-          background: CREAM,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: 28,
-          flexShrink: 0,
-        }}
-      >
-        {dish.emoji}
-      </div>
-
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
           <p
             style={{
-              fontFamily: "'Bangers', cursive",
-              fontSize: 18,
-              color: '#1a1a1a',
+              fontFamily: HEAD,
+              fontSize: 16,
+              color: CHARCOAL,
               margin: 0,
-              letterSpacing: 1,
+              fontWeight: 600,
+              letterSpacing: '0.01em',
             }}
           >
             {dish.name}
@@ -182,37 +192,56 @@ function DishCard({ dish, isSpecialCat }: { dish: Dish; isSpecialCat?: boolean }
             <span
               style={{
                 fontSize: 9,
-                fontWeight: 700,
-                background: RED,
-                color: '#fff',
-                padding: '2px 6px',
+                fontWeight: 600,
+                background: BRICK,
+                color: WHITE,
+                padding: '2px 7px',
                 borderRadius: 8,
-                letterSpacing: 0.5,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
               }}
             >
-              🔥 HOT
+              Hot
             </span>
           )}
           {dish.isSpecial && (
             <span
               style={{
                 fontSize: 9,
-                fontWeight: 700,
-                background: YELLOW,
-                color: '#7A0000',
-                padding: '2px 6px',
+                fontWeight: 600,
+                background: CHARCOAL,
+                color: WHITE,
+                padding: '2px 7px',
                 borderRadius: 8,
-                letterSpacing: 0.5,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
               }}
             >
-              ⭐ SPECIAL
+              Special
             </span>
           )}
         </div>
-        <p style={{ fontSize: 11.5, color: '#888', margin: '0 0 6px', lineHeight: 1.5 }}>
+        <p
+          style={{
+            fontSize: 12,
+            color: GRAY,
+            margin: '0 0 8px',
+            lineHeight: 1.5,
+            fontWeight: 400,
+          }}
+        >
           {dish.description}
         </p>
-        <span style={{ fontSize: 14, fontWeight: 700, color: RED }}>₹{dish.price}</span>
+        <span
+          style={{
+            fontFamily: HEAD,
+            fontSize: 15,
+            fontWeight: 600,
+            color: CHARCOAL,
+          }}
+        >
+          ₹{dish.price}
+        </span>
       </div>
     </motion.div>
   );

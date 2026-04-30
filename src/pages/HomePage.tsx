@@ -10,9 +10,15 @@ interface Props {
   onViewMenu: () => void;
 }
 
-const RED = '#C41230';
-const YELLOW = '#FFD700';
-const DARK_RED = '#8B0000';
+const BRICK = '#8B2020';
+const CREAM = '#FAF8F4';
+const WHITE = '#FFFFFF';
+const CHARCOAL = '#1A1710';
+const GRAY = '#6B6350';
+const STONE = '#E0DDD6';
+
+const HEAD = "'Playfair Display', Georgia, serif";
+const BODY = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -28,60 +34,55 @@ export default function HomePage({ onViewMenu }: Props) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: RED,
-        backgroundImage: `repeating-linear-gradient(
-          45deg, transparent, transparent 40px,
-          rgba(0,0,0,0.04) 40px, rgba(0,0,0,0.04) 80px
-        ), radial-gradient(ellipse at center, #D41A35 0%, #A01020 100%)`,
-        fontFamily: "'Poppins', sans-serif",
+        background: CREAM,
+        fontFamily: BODY,
+        padding: 16,
       }}
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.55 }}
         style={{
           width: '100%',
           maxWidth: 360,
-          minHeight: 'calc(100vh - 40px)',
-          margin: 20,
-          border: `2.5px solid ${YELLOW}`,
-          outline: `1.5px solid ${YELLOW}`,
-          outlineOffset: -10,
-          borderRadius: 16,
-          background: 'rgba(0,0,0,0.12)',
+          minHeight: 'calc(100vh - 32px)',
+          background: WHITE,
+          border: `1px solid ${STONE}`,
+          borderRadius: 10,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'space-evenly',
-          padding: '20px 24px',
+          justifyContent: 'space-between',
+          padding: '32px 24px',
           boxSizing: 'border-box',
+          gap: 24,
         }}
       >
         {/* TOP — Logo + Name + Tagline + Divider + Social */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
           <motion.div
             {...fadeUp(0.1)}
             style={{
-              width: 72,
-              height: 72,
+              width: 76,
+              height: 76,
               borderRadius: '50%',
-              border: `3px solid ${YELLOW}`,
-              background: RED,
+              background: BRICK,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 0 0 4px rgba(255,215,0,0.2)',
+              boxShadow: '0 6px 22px rgba(139,32,32,0.18)',
             }}
           >
             <span
               style={{
-                fontFamily: "'Bangers', cursive",
-                color: YELLOW,
-                fontSize: 10,
+                fontFamily: HEAD,
+                color: WHITE,
+                fontSize: 11,
+                fontWeight: 600,
                 textAlign: 'center',
                 lineHeight: 1.3,
-                letterSpacing: '0.05em',
+                letterSpacing: '0.06em',
               }}
             >
               ROLLS &<br />BOWLS
@@ -91,59 +92,61 @@ export default function HomePage({ onViewMenu }: Props) {
           <motion.h1
             {...fadeUp(0.2)}
             style={{
-              fontFamily: "'Bangers', cursive",
-              color: '#fff',
-              fontSize: 36,
-              letterSpacing: 2,
+              fontFamily: HEAD,
+              color: CHARCOAL,
+              fontSize: 26,
+              fontWeight: 600,
+              letterSpacing: '0.01em',
               textAlign: 'center',
-              lineHeight: 1.15,
+              lineHeight: 1.2,
               margin: 0,
-              textShadow: '2px 2px 8px rgba(0,0,0,0.3)',
             }}
           >
-            BOMB ROLLS
-            <br />& BOWLS
+            Bomb Rolls
+            <br />& Bowls
           </motion.h1>
 
           <motion.p
             {...fadeUp(0.3)}
             style={{
               fontStyle: 'italic',
-              color: YELLOW,
-              fontSize: 12,
+              color: GRAY,
+              fontSize: 13,
               textAlign: 'center',
               margin: 0,
+              fontWeight: 400,
             }}
           >
             Freshly Rolled. Boldly Bowled.
           </motion.p>
 
-          <div style={{ width: 40, height: 2, background: YELLOW, borderRadius: 2 }} />
+          <div style={{ width: 36, height: 1.5, background: BRICK }} />
 
-          <motion.div {...fadeUp(0.4)} style={{ display: 'flex', gap: 12, marginTop: 4 }}>
+          <motion.div {...fadeUp(0.4)} style={{ display: 'flex', gap: 10, marginTop: 2 }}>
             {[
-              { Icon: FaInstagram, href: 'https://instagram.com' },
-              { Icon: FaFacebookF, href: 'https://facebook.com' },
-              { Icon: FaYoutube, href: 'https://youtube.com' },
-            ].map(({ Icon, href }, i) => (
+              { Icon: FaInstagram, href: 'https://instagram.com', label: 'Instagram' },
+              { Icon: FaFacebookF, href: 'https://facebook.com', label: 'Facebook' },
+              { Icon: FaYoutube, href: 'https://youtube.com', label: 'YouTube' },
+            ].map(({ Icon, href, label }) => (
               <motion.a
-                key={i}
+                key={label}
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                whileTap={{ scale: 0.88 }}
+                aria-label={label}
+                whileTap={{ scale: 0.9 }}
                 whileHover={{ y: -2 }}
                 style={{
-                  width: 44,
-                  height: 44,
+                  width: 40,
+                  height: 40,
                   borderRadius: 10,
-                  border: `1.5px solid ${YELLOW}`,
+                  border: `1px solid ${STONE}`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: YELLOW,
-                  fontSize: 18,
-                  background: 'rgba(255,215,0,0.08)',
+                  color: BRICK,
+                  fontSize: 16,
+                  background: WHITE,
                   textDecoration: 'none',
                 }}
               >
@@ -157,48 +160,36 @@ export default function HomePage({ onViewMenu }: Props) {
         <motion.button
           {...fadeUp(0.5)}
           onClick={onViewMenu}
-          whileTap={{ scale: 0.96 }}
-          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
+          whileHover={{ y: -1 }}
           style={{
             width: '100%',
             padding: '14px 0',
-            background: YELLOW,
+            background: BRICK,
             border: 'none',
-            borderRadius: 50,
-            color: DARK_RED,
-            fontWeight: 800,
-            fontSize: 14,
-            letterSpacing: 2,
+            borderRadius: 24,
+            color: WHITE,
+            fontFamily: BODY,
+            fontWeight: 600,
+            fontSize: 13,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: 8,
-            boxShadow: '0 4px 20px rgba(255,215,0,0.4)',
+            boxShadow: '0 4px 18px rgba(139,32,32,0.18)',
           }}
         >
-          <FaUtensils /> EXPLORE OUR MENU
+          <FaUtensils /> Explore Our Menu
         </motion.button>
 
         {/* BOTTOM — Address + Contact + Powered By */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, width: '100%' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, width: '100%' }}>
           <motion.div {...fadeUp(0.6)} style={{ textAlign: 'center' }}>
-            <div
-              style={{
-                display: 'inline-block',
-                border: `1.5px solid ${YELLOW}`,
-                borderRadius: 50,
-                padding: '3px 20px',
-                fontWeight: 600,
-                fontSize: 10,
-                letterSpacing: 2,
-                color: YELLOW,
-                marginBottom: 6,
-              }}
-            >
-              ADDRESS
-            </div>
-            <p style={{ fontSize: 11, color: '#fff', lineHeight: 1.6, margin: 0 }}>
+            <SectionLabel>Address</SectionLabel>
+            <p style={{ fontSize: 12, color: CHARCOAL, lineHeight: 1.6, margin: '6px 0 0', fontWeight: 400 }}>
               Shop No. 8, Trishul Commercial Complex,
               <br />
               Shiv Mandir Road, Ambernath East,
@@ -208,27 +199,15 @@ export default function HomePage({ onViewMenu }: Props) {
           </motion.div>
 
           <motion.div {...fadeUp(0.7)} style={{ textAlign: 'center' }}>
-            <div
-              style={{
-                display: 'inline-block',
-                border: `1.5px solid ${YELLOW}`,
-                borderRadius: 50,
-                padding: '3px 20px',
-                fontWeight: 600,
-                fontSize: 10,
-                letterSpacing: 2,
-                color: YELLOW,
-                marginBottom: 6,
-              }}
-            >
-              CONTACT
-            </div>
-            <p style={{ fontSize: 12, color: '#fff', margin: '0 0 2px' }}>+91 6754567687</p>
+            <SectionLabel>Contact</SectionLabel>
+            <p style={{ fontSize: 13, color: CHARCOAL, margin: '6px 0 2px', fontWeight: 500 }}>
+              +91 6754567687
+            </p>
             <a
               href="https://www.bombrollsandbowls.in"
               target="_blank"
               rel="noreferrer"
-              style={{ fontSize: 12, color: YELLOW, textDecoration: 'underline' }}
+              style={{ fontSize: 12, color: BRICK, textDecoration: 'underline', fontWeight: 500 }}
             >
               www.bombrollsandbowls.in
             </a>
@@ -238,20 +217,49 @@ export default function HomePage({ onViewMenu }: Props) {
             {...fadeUp(0.8)}
             style={{
               textAlign: 'center',
-              borderTop: '1px solid rgba(255,215,0,0.3)',
-              paddingTop: 8,
+              borderTop: `1px solid ${STONE}`,
+              paddingTop: 10,
               width: '100%',
             }}
           >
-            <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', margin: '0 0 2px' }}>
+            <p style={{ fontSize: 10, color: GRAY, margin: '0 0 2px', letterSpacing: '0.04em' }}>
               Powered by
             </p>
-            <p style={{ fontWeight: 700, fontSize: 12, color: YELLOW, margin: 0, letterSpacing: 1 }}>
+            <p
+              style={{
+                fontFamily: HEAD,
+                fontWeight: 600,
+                fontSize: 13,
+                color: CHARCOAL,
+                margin: 0,
+                letterSpacing: '0.02em',
+              }}
+            >
               VyuhX Technologies
             </p>
           </motion.div>
         </div>
       </motion.div>
+    </div>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        fontFamily: BODY,
+        fontSize: 10,
+        fontWeight: 600,
+        letterSpacing: '0.06em',
+        textTransform: 'uppercase',
+        color: GRAY,
+        borderBottom: '1.5px solid #8B2020',
+        display: 'inline-block',
+        paddingBottom: 3,
+      }}
+    >
+      {children}
     </div>
   );
 }

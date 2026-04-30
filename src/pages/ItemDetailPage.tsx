@@ -5,12 +5,14 @@ import { LuHouse, LuLayoutGrid, LuInfo } from 'react-icons/lu';
 import type { Category, Dish } from '../data/menuData';
 import { categories } from '../data/menuData';
 
-const CHARCOAL = '#1A1A1A';
-const CREAM = '#F5F0E8';
-const RED = '#C0392B';
-const GOLD = '#B8860B';
-const MUTED = '#7a6f66';
-const LINE = 'rgba(26,26,26,0.08)';
+const CHARCOAL = '#1A1710';
+const CREAM = '#FAF8F4';
+const WHITE = '#FFFFFF';
+const RED = '#8B2020';
+const MUTED = '#6B6350';
+const BORDER = '#E0DDD6';
+const LINE = '#E0DDD6';
+const VEG = '#2E7D32';
 
 const HEAD_FONT = "'Playfair Display', Georgia, serif";
 const BODY_FONT = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
@@ -544,7 +546,7 @@ export default function ItemDetailPage({
             backdropFilter: 'blur(10px)',
             WebkitBackdropFilter: 'blur(10px)',
             border: '1px solid rgba(255,255,255,0.3)',
-            color: '#fff',
+            color: WHITE,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -562,7 +564,7 @@ export default function ItemDetailPage({
               top: 22,
               right: 18,
               background: RED,
-              color: '#fff',
+              color: WHITE,
               fontFamily: BODY_FONT,
               fontWeight: 600,
               fontSize: 10,
@@ -584,7 +586,7 @@ export default function ItemDetailPage({
             left: 22,
             right: 22,
             bottom: 22,
-            color: '#fff',
+            color: WHITE,
           }}
         >
           <h1
@@ -617,7 +619,7 @@ export default function ItemDetailPage({
       <motion.section {...fadeUp} style={{ padding: '20px 20px 0' }}>
         <div
           style={{
-            background: '#fff',
+            background: WHITE,
             borderRadius: 16,
             padding: 18,
             border: `1px solid ${LINE}`,
@@ -745,7 +747,7 @@ export default function ItemDetailPage({
             <div
               key={i}
               style={{
-                background: '#fff',
+                background: WHITE,
                 border: `1px solid ${LINE}`,
                 borderRadius: 12,
                 padding: '8px 12px',
@@ -862,7 +864,7 @@ export default function ItemDetailPage({
                     flexShrink: 0,
                     border: `1px solid ${LINE}`,
                     borderRadius: 14,
-                    background: '#fff',
+                    background: WHITE,
                     overflow: 'hidden',
                     textAlign: 'left',
                     padding: 0,
@@ -883,7 +885,7 @@ export default function ItemDetailPage({
                       style={{
                         fontSize: 9.5,
                         letterSpacing: 1,
-                        color: GOLD,
+                        color: MUTED,
                         textTransform: 'uppercase',
                         fontWeight: 600,
                       }}
@@ -978,7 +980,7 @@ export default function ItemDetailPage({
         {/* Sticky counter bar */}
         <div
           style={{
-            background: '#fff',
+            background: WHITE,
             borderTop: `1px solid ${LINE}`,
             padding: '12px 18px',
             display: 'flex',
@@ -1085,7 +1087,7 @@ function SectionHeading({ title }: { title: string }) {
 }
 
 function VegDot({ type, muted = false }: { type: 'veg' | 'nonveg'; muted?: boolean }) {
-  const color = type === 'veg' ? '#1B7B3A' : '#C0392B';
+  const color = type === 'veg' ? VEG : RED;
   return (
     <span
       style={{
@@ -1136,7 +1138,7 @@ function NavTab({
         alignItems: 'center',
         gap: 4,
         cursor: onClick ? 'pointer' : 'default',
-        color: active ? RED : '#9c948b',
+        color: active ? RED : MUTED,
         fontFamily: BODY_FONT,
       }}
     >

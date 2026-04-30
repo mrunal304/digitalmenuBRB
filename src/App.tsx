@@ -19,13 +19,13 @@ function LogoSplash() {
       style={{
         position: 'fixed',
         inset: 0,
-        background: '#FDF0EC',
+        background: '#FAF8F4',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 999,
-        gap: '12px',
+        gap: '14px',
       }}
     >
       <motion.div
@@ -37,21 +37,22 @@ function LogoSplash() {
           width: '90px',
           height: '90px',
           borderRadius: '50%',
-          background: '#C41230',
-          border: '3px solid #FFD700',
+          background: '#8B2020',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 24px rgba(196,18,48,0.25)',
+          boxShadow: '0 6px 22px rgba(139,32,32,0.22)',
         }}
       >
         <span
           style={{
-            fontFamily: 'Bangers',
-            color: '#FFD700',
-            fontSize: '11px',
+            fontFamily: "'Playfair Display', serif",
+            color: '#FFFFFF',
+            fontSize: '12px',
+            fontWeight: 600,
             textAlign: 'center',
             lineHeight: 1.3,
+            letterSpacing: '0.06em',
           }}
         >
           ROLLS &<br />BOWLS
@@ -64,10 +65,11 @@ function LogoSplash() {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3, delay: 0.1 }}
         style={{
-          fontFamily: 'Bangers',
-          color: '#C41230',
-          fontSize: '22px',
-          letterSpacing: '2px',
+          fontFamily: "'Playfair Display', serif",
+          color: '#1A1710',
+          fontSize: '20px',
+          fontWeight: 500,
+          letterSpacing: '0.02em',
           margin: 0,
         }}
       >
@@ -109,7 +111,7 @@ export default function App() {
       style={{
         width: '100%',
         minHeight: '100vh',
-        background: '#FDF0EC',
+        background: '#FAF8F4',
         overflow: 'visible',
       }}
     >

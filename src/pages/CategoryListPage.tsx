@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiChevronLeft, FiChevronRight, FiSearch, FiHome, FiGrid, FiInfo } from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight, FiSearch } from 'react-icons/fi';
+import { LuHouse, LuLayoutGrid, LuInfo } from 'react-icons/lu';
 import { categories } from '../data/menuData';
 import type { Category } from '../data/menuData';
 
@@ -17,12 +18,12 @@ interface Props {
   onBack: () => void;
 }
 
-const RED = '#C8102E';
-const YELLOW = '#FFD700';
-const DARK = '#1A0A0A';
-const BG = '#FFF5F5';
-const MUTED = '#9A8080';
-const BORDER = '#f5e0e0';
+const BRICK = '#8B2020';
+const CREAM = '#FAF8F4';
+const WHITE = '#FFFFFF';
+const CHARCOAL = '#1A1710';
+const GRAY = '#6B6350';
+const STONE = '#E0DDD6';
 
 const CATEGORY_IMAGES: Record<string, string> = {
   'bomb-rolls': imgRolls,
@@ -35,12 +36,12 @@ const CATEGORY_IMAGES: Record<string, string> = {
   'build-your-own-bowl': imgBowls,
 };
 
-const FONT_HEAD = "'Bebas Neue', 'Bangers', sans-serif";
-const FONT_BODY = "'Nunito', 'Poppins', sans-serif";
+const HEAD = "'Playfair Display', Georgia, serif";
+const BODY = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
 
 export default function CategoryListPage({ onSelect, onBack }: Props) {
   const [query, setQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<'home' | 'menu' | 'info'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'menu' | 'info'>('menu');
 
   const totalDishes = useMemo(
     () => categories.reduce((n, c) => n + c.dishes.length, 0),
@@ -62,39 +63,40 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
   return (
     <div
       style={{
-        background: BG,
+        background: CREAM,
         minHeight: '100dvh',
         maxWidth: 430,
         margin: '0 auto',
-        fontFamily: FONT_BODY,
+        fontFamily: BODY,
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
       }}
     >
-      {/* Sticky header */}
+      {/* Sticky white header */}
       <div
         style={{
-          background: RED,
-          padding: '14px 16px 16px',
+          background: WHITE,
+          padding: '14px 16px 14px',
           display: 'flex',
           alignItems: 'center',
           gap: 12,
           position: 'sticky',
           top: 0,
           zIndex: 20,
+          borderBottom: `1px solid ${STONE}`,
         }}
       >
         <button
           onClick={onBack}
           aria-label="Back"
           style={{
-            background: 'rgba(255,255,255,0.18)',
-            border: 'none',
+            background: 'transparent',
+            border: `1px solid ${STONE}`,
             borderRadius: 8,
-            color: '#fff',
-            width: 32,
-            height: 32,
+            color: CHARCOAL,
+            width: 34,
+            height: 34,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -104,25 +106,26 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
         >
           <FiChevronLeft size={18} />
         </button>
-        <div style={{ flex: 1, textAlign: 'center', paddingRight: 32 }}>
+        <div style={{ flex: 1, textAlign: 'center', paddingRight: 34 }}>
           <h1
             style={{
-              fontFamily: FONT_HEAD,
-              color: '#fff',
-              fontSize: 22,
+              fontFamily: HEAD,
+              color: CHARCOAL,
+              fontSize: 20,
               margin: 0,
-              letterSpacing: '0.05em',
-              fontWeight: 400,
+              fontWeight: 600,
+              letterSpacing: '0.01em',
             }}
           >
-            OUR MENU
+            Our Menu
           </h1>
           <p
             style={{
-              color: YELLOW,
-              fontSize: 12,
+              color: GRAY,
+              fontSize: 11,
               margin: '2px 0 0',
-              fontWeight: 600,
+              fontWeight: 400,
+              letterSpacing: '0.02em',
             }}
           >
             {categories.length} categories &middot; {totalDishes} dishes
@@ -131,19 +134,19 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
       </div>
 
       {/* Search bar */}
-      <div style={{ margin: '12px 16px' }}>
+      <div style={{ margin: '14px 16px 6px' }}>
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 10,
-            background: '#fff',
-            border: `1px solid ${BORDER}`,
-            borderRadius: 50,
+            background: WHITE,
+            border: `1px solid ${STONE}`,
+            borderRadius: 24,
             padding: '10px 16px',
           }}
         >
-          <FiSearch size={16} color={RED} />
+          <FiSearch size={15} color={GRAY} />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -153,26 +156,32 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
               border: 'none',
               outline: 'none',
               background: 'transparent',
-              fontFamily: FONT_BODY,
+              fontFamily: BODY,
               fontSize: 13,
-              color: DARK,
+              color: CHARCOAL,
             }}
           />
         </div>
       </div>
 
-      {/* Section label */}
-      <p
-        style={{
-          margin: '4px 16px 8px',
-          fontFamily: FONT_BODY,
-          fontWeight: 600,
-          fontSize: 13,
-          color: RED,
-        }}
-      >
-        All Categories
-      </p>
+      {/* Section label with red underline */}
+      <div style={{ padding: '8px 16px 10px' }}>
+        <span
+          style={{
+            display: 'inline-block',
+            fontFamily: BODY,
+            fontWeight: 600,
+            fontSize: 11,
+            color: GRAY,
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            borderBottom: `1.5px solid ${BRICK}`,
+            paddingBottom: 4,
+          }}
+        >
+          All Categories
+        </span>
+      </div>
 
       {/* Grid */}
       <div
@@ -197,7 +206,7 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
             style={{
               gridColumn: '1 / -1',
               textAlign: 'center',
-              color: MUTED,
+              color: GRAY,
               fontSize: 13,
               padding: '40px 16px',
             }}
@@ -216,9 +225,9 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
           transform: 'translateX(-50%)',
           width: '100%',
           maxWidth: 430,
-          height: 60,
-          background: '#fff',
-          borderTop: `1px solid ${BORDER}`,
+          height: 64,
+          background: WHITE,
+          borderTop: `1px solid ${STONE}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-around',
@@ -226,19 +235,19 @@ export default function CategoryListPage({ onSelect, onBack }: Props) {
         }}
       >
         <NavTab
-          icon={<FiHome size={20} />}
+          icon={<LuHouse size={20} />}
           label="Home"
           active={activeTab === 'home'}
           onClick={() => setActiveTab('home')}
         />
         <NavTab
-          icon={<FiGrid size={20} />}
+          icon={<LuLayoutGrid size={20} />}
           label="Menu"
           active={activeTab === 'menu'}
           onClick={() => setActiveTab('menu')}
         />
         <NavTab
-          icon={<FiInfo size={20} />}
+          icon={<LuInfo size={20} />}
           label="Info"
           active={activeTab === 'info'}
           onClick={() => setActiveTab('info')}
@@ -262,19 +271,17 @@ function CategoryTile({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: 'easeOut', delay: index * 0.06 }}
+      transition={{ duration: 0.35, ease: 'easeOut', delay: index * 0.05 }}
       whileTap={{ scale: 0.97 }}
       onClick={onClick}
       style={{
-        background: '#fff',
-        border: `1px solid ${BORDER}`,
-        borderRadius: 18,
-        boxShadow: '0 2px 12px rgba(200,16,46,0.07)',
+        background: WHITE,
+        border: `1px solid ${STONE}`,
+        borderRadius: 10,
         overflow: 'hidden',
         cursor: 'pointer',
-        transition: 'transform 150ms ease',
         display: 'flex',
         flexDirection: 'column',
       }}
@@ -282,7 +289,7 @@ function CategoryTile({
       <div
         style={{
           height: 110,
-          background: '#FFF0F0',
+          background: CREAM,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -311,29 +318,29 @@ function CategoryTile({
       <div style={{ padding: '10px 12px 12px' }}>
         <h3
           style={{
-            fontFamily: FONT_HEAD,
+            fontFamily: HEAD,
             fontSize: 16,
-            color: DARK,
+            color: CHARCOAL,
             margin: 0,
-            letterSpacing: '0.03em',
-            fontWeight: 400,
+            fontWeight: 600,
+            letterSpacing: '0.01em',
           }}
         >
           {cat.name}
         </h3>
         <p
           style={{
-            fontFamily: FONT_BODY,
-            fontSize: 11,
-            color: MUTED,
-            margin: '2px 0 0',
-            lineHeight: 1.4,
+            fontFamily: BODY,
+            fontSize: 11.5,
+            color: GRAY,
+            margin: '3px 0 0',
+            lineHeight: 1.5,
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
-            minHeight: 30,
+            minHeight: 32,
           }}
         >
           {cat.description}
@@ -348,18 +355,27 @@ function CategoryTile({
         >
           <span
             style={{
-              background: '#FFF0F0',
-              color: RED,
-              fontFamily: FONT_BODY,
-              fontWeight: 700,
-              fontSize: 10,
-              padding: '3px 10px',
-              borderRadius: 20,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontFamily: BODY,
+              fontWeight: 500,
+              fontSize: 11,
+              color: GRAY,
             }}
           >
+            <span
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: '50%',
+                background: BRICK,
+                display: 'inline-block',
+              }}
+            />
             {cat.dishes.length} {cat.dishes.length === 1 ? 'item' : 'items'}
           </span>
-          <FiChevronRight size={18} color={RED} />
+          <FiChevronRight size={16} color={BRICK} />
         </div>
       </div>
     </motion.div>
@@ -377,7 +393,6 @@ function NavTab({
   active: boolean;
   onClick: () => void;
 }) {
-  const color = active ? RED : '#C8B0B0';
   return (
     <button
       onClick={onClick}
@@ -389,15 +404,28 @@ function NavTab({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 2,
-        color,
+        gap: 3,
+        color: active ? BRICK : GRAY,
         padding: '6px 0',
+        position: 'relative',
       }}
     >
       {icon}
-      <span style={{ fontFamily: FONT_BODY, fontSize: 10, fontWeight: 600 }}>
+      <span style={{ fontFamily: BODY, fontSize: 10, fontWeight: 600, letterSpacing: '0.04em' }}>
         {label}
       </span>
+      {active && (
+        <span
+          style={{
+            position: 'absolute',
+            bottom: -2,
+            width: 4,
+            height: 4,
+            borderRadius: '50%',
+            background: BRICK,
+          }}
+        />
+      )}
     </button>
   );
 }
