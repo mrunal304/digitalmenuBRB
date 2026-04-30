@@ -1,12 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  FiArrowLeft,
-  FiArrowRight,
-  FiHome,
-  FiGrid,
-  FiInfo,
-} from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import { LuHouse, LuLayoutGrid, LuInfo } from 'react-icons/lu';
 import type { Category, Dish } from '../data/menuData';
 import { categories } from '../data/menuData';
 
@@ -274,12 +269,57 @@ function classify(name: string): 'veg' | 'nonveg' {
 
 type Variant = { id: number; name: string; price: number; type: 'veg' | 'nonveg' };
 
-function buildVariants(item: Dish): Variant[] {
-  const opts = item.customise?.options ?? [];
-  const tasteRegex = /(spice|spicy|mild|medium|hot|smoky|smokey|regular|extra|peri|chipotle|bbq style|sauce|dressing|base)/i;
-  const proteinLike = opts.filter((o) => !tasteRegex.test(o.name) || /chicken|paneer|aloo|tofu|veg|egg|mutton/i.test(o.name));
+// Standard Paneer / Potato / Chicken variant set per category (price deltas vs base price)
+const DEFAULT_VARIANTS_BY_CATEGORY: Record<string, Array<{ name: string; delta: number; type: 'veg' | 'nonveg' }>> = {
+  'Bomb Rolls': [
+    { name: 'Paneer', delta: 0, type: 'veg' },
+    { name: 'Potato', delta: -20, type: 'veg' },
+    { name: 'Chicken', delta: 20, type: 'nonveg' },
+  ],
+  'Bomb Bowls': [
+    { name: 'Paneer', delta: 0, type: 'veg' },
+    { name: 'Veg', delta: -20, type: 'veg' },
+    { name: 'Chicken', delta: 30, type: 'nonveg' },
+  ],
+  'Bomb Panini': [
+    { name: 'Paneer', delta: 0, type: 'veg' },
+    { name: 'Aloo', delta: -20, type: 'veg' },
+    { name: 'Chicken', delta: 20, type: 'nonveg' },
+  ],
+  'Bomb Salads': [
+    { name: 'Veg', delta: 0, type: 'veg' },
+    { name: 'Paneer', delta: 30, type: 'veg' },
+    { name: 'Chicken', delta: 50, type: 'nonveg' },
+  ],
+  'Bomb Nachos': [
+    { name: 'Veg', delta: 0, type: 'veg' },
+    { name: 'Paneer', delta: 30, type: 'veg' },
+    { name: 'Chicken', delta: 50, type: 'nonveg' },
+  ],
+  'Loaded Fries': [
+    { name: 'Cheese', delta: 0, type: 'veg' },
+    { name: 'Paneer', delta: 40, type: 'veg' },
+    { name: 'Chicken', delta: 50, type: 'nonveg' },
+  ],
+  Quesadillas: [
+    { name: 'Veg', delta: 0, type: 'veg' },
+    { name: 'Paneer', delta: 40, type: 'veg' },
+    { name: 'Chicken', delta: 50, type: 'nonveg' },
+  ],
+  'Build Your Own Bowl': [
+    { name: 'Veg', delta: 0, type: 'veg' },
+    { name: 'Paneer', delta: 40, type: 'veg' },
+    { name: 'Chicken', delta: 60, type: 'nonveg' },
+  ],
+};
 
-  if (proteinLike.length > 0) {
+function buildVariants(item: Dish, categoryName: string): Variant[] {
+  const opts = item.customise?.options ?? [];
+  const proteinRegex = /chicken|paneer|aloo|potato|tofu|egg|mutton|fish|prawn|veg/i;
+  const proteinLike = opts.filter((o) => proteinRegex.test(o.name));
+
+  // If the dish already has protein-like variants in its customise data, use them
+  if (proteinLike.length >= 2) {
     return proteinLike.map((o) => ({
       id: Number(o.id),
       name: o.name,
@@ -288,7 +328,18 @@ function buildVariants(item: Dish): Variant[] {
     }));
   }
 
-  // Fallback: derive a single variant from dish name
+  // Otherwise use the standard Paneer/Potato/Chicken set for this category
+  const defaults = DEFAULT_VARIANTS_BY_CATEGORY[categoryName];
+  if (defaults) {
+    return defaults.map((v, i) => ({
+      id: i + 1,
+      name: v.name,
+      price: item.price + v.delta,
+      type: v.type,
+    }));
+  }
+
+  // Final fallback
   const dishType = classify(item.name);
   return [
     {
@@ -322,8 +373,15 @@ export default function ItemDetailPage({
   onHome,
   onSelectDish,
 }: Props) {
-  const variants = useMemo(() => buildVariants(item), [item]);
+  const variants = useMemo(() => buildVariants(item, category.name), [item, category.name]);
   const [selectedVariant, setSelectedVariant] = useState<number>(variants[0].id);
+
+  useEffect(() => {
+    setSelectedVariant(variants[0].id);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [item.id, variants]);
 
   const heroSrc = HERO_BY_CATEGORY[category.name] ?? FALLBACK_HERO;
   const flavour = FLAVOUR_BY_CATEGORY[category.name] ?? 'Crafted with care · Made fresh · Served hot';
@@ -887,19 +945,19 @@ export default function ItemDetailPage({
         >
           <NavTab
             label="Home"
-            icon={<FiHome size={18} />}
+            icon={<LuHouse size={18} strokeWidth={1.75} />}
             active={false}
             onClick={() => onHome?.()}
           />
           <NavTab
             label="Menu"
-            icon={<FiGrid size={18} />}
+            icon={<LuLayoutGrid size={18} strokeWidth={1.75} />}
             active
             onClick={onBack}
           />
           <NavTab
             label="Info"
-            icon={<FiInfo size={18} />}
+            icon={<LuInfo size={18} strokeWidth={1.75} />}
             active={false}
           />
         </nav>

@@ -1,0 +1,12 @@
+I have a QR-based digital menu app. The navigation is already built — Home → Our Menu → Rolls → dish detail page. I only need to redesign the dish detail page (e.g. Angara Roll). This is a view-only menu, no cart or ordering needed. Customer sees it, reads it, orders orally at the counter.
+STRICT RULES:
+No cartoon illustrations, no emoji icons, no SVG drawings, no placeholder art. Use real food photography from Unsplash. Premium aesthetic — think high-end restaurant menu. Color palette: deep charcoal, warm cream, accent red, muted gold. Typography: Playfair Display for headings, Inter for body. Fully mobile responsive, max-width 430px.
+HERO: Full-width real Unsplash food photo with dark gradient overlay. Back arrow top left. Bestseller/Hot badge top right. Dish name in large white Playfair Display overlaid at bottom of image. Flavor descriptors in small muted text below name.
+PRICING + VARIANT SELECTOR: Segmented pill toggle for Veg/Non-Veg. Veg options: Paneer, Potato. Non-Veg: Chicken. Price updates dynamically on selection. Standard green/red veg-nonveg dot indicator.
+WHAT GOES INTO IT: Section in small caps with red accent underline. Key ingredients shown as horizontal pill tags. Each tag shows ingredient name with quantity in small grey text below it. Examples: Angara Masala · 2 tsp, House Chutney · 30ml, Charcoal Smoke · Signature.
+THE CRAFT: Vertical timeline layout with thin red connector line. 3 steps with bold title and one-line description each. Marination, Charcoal Finish, House Sauce — no icons, just clean numbered markers.
+PAIRS PERFECTLY WITH: Horizontal scrollable cards showing 2–3 complementary dishes from the menu. Each card has a real Unsplash food photo, dish name, category, and price. Tapping navigates to that dish page.
+WHY THIS ONE: 3 clean typographic lines with thin dividers between them. No icons. Made to order, Real ingredients, Customer favourite.
+BOTTOM STICKY BAR: Fixed footer showing selected dish name and variant on the left. On the right: "Ask for this at the counter →" in red text. No cart, no button.
+BOTTOM NAV: Home, Menu, Info tabs. Active tab red, inactive grey. Clean outline icons from Lucide CDN.
+Smooth scroll, subtle fade-in on section load. All dish data hardcoded as a JS object. No backend, no login, no payment.
