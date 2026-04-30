@@ -1,0 +1,48 @@
+Here is the complete "Pairs Perfectly With" combination logic for every dish, based only on what's in the Bomb Rolls & Bowls menu:
+
+🍱 Combination Suggestions — Per Dish
+
+🌯 BOMB ROLLS
+Chatpata Roll
+→ Pair with: Chatpata Salad · Chatpata Nachos · Loaded Fries
+Angara Roll
+→ Pair with: Angara Salad · Angara Nachos · BYOB (Large Bag)
+Haryali Roll
+→ Pair with: Haryali Salad · Haryali Nachos · Loaded Fries
+Makhmali Roll
+→ Pair with: Makhmali Salad · Makhmali Nachos · Alfredo Fries
+Makhni Roll
+→ Pair with: Makhni Rice Bowl · Makhni Fries · Makhni Panini
+Chilli Garlic Roll
+→ Pair with: Chilli Garlic Salad · Chilli Garlic Nachos · Chilli Garlic Rice Bowl
+
+🥗 BOMB SALADS
+Chatpata Salad → Pair with: Chatpata Roll · Chatpata Nachos
+Angara Salad → Pair with: Angara Roll · Angara Nachos
+Haryali Salad → Pair with: Haryali Roll · Haryali Nachos
+Makhmali Salad → Pair with: Makhmali Roll · Makhmali Nachos
+Chilli Garlic Salad → Pair with: Chilli Garlic Roll · Chilli Garlic Nachos
+
+🍚 BOMB BOWLS
+Tikka Rice Bowl → Pair with: Tikka Panini · Loaded Fries
+Achari Tikka Rice Bowl → Pair with: Achari Tikka Panini · Loaded Fries
+Pahadi Tikka Rice Bowl → Pair with: Pahadi Tikka Panini · Loaded Fries
+Malai Tikka Rice Bowl → Pair with: Malai Tikka Panini · Alfredo Fries
+Chilli Garlic Rice Bowl → Pair with: Chilli Garlic Panini · Chilli Garlic Nachos
+Makhni Rice Bowl → Pair with: Makhni Panini · Makhni Fries · Makhni Quesadillas
+
+🥪 BOMB PANINI
+Tikka Panini → Pair with: Tikka Rice Bowl · Chatpata Salad
+Achari Tikka Panini → Pair with: Achari Tikka Rice Bowl · Angara Salad
+Makhni Panini → Pair with: Makhni Rice Bowl · Makhni Fries
+Chilli Garlic Panini → Pair with: Chilli Garlic Roll · Chilli Garlic Nachos
+
+🍟 LOADED FRIES & NACHOS
+Loaded Fries → Pair with: Any Roll · Any Salad
+Makhni Fries → Pair with: Makhni Roll · Makhni Panini
+Alfredo Fries → Pair with: Makhmali Roll · Makhni Quesadillas
+Any Nachos → Pair with: its matching Roll of the same flavour
+
+🛍️ BYOB
+BYOB Large Bag (₹149) → Suggest with: Any Roll above ₹120 — "Upgrade your order, bring your bag!"
+BYOB Small Bag (₹99) → Suggest with: Any Roll at ₹110 — "Best value deal on the menu"

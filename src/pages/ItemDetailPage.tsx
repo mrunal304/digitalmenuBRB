@@ -351,11 +351,99 @@ function buildVariants(item: Dish, categoryName: string): Variant[] {
   ];
 }
 
-// ── Pair It With: 3 dishes from other categories ──
-function buildPairings(currentCategory: string): Array<{ dish: Dish; category: Category }> {
-  const others = categories.filter((c) => c.name !== currentCategory && c.dishes.length > 0);
-  // Deterministic pick: first dish of up to 3 other categories
-  return others.slice(0, 3).map((c) => ({ dish: c.dishes[0], category: c }));
+// ── Pair It With: flavor-based matching across categories ──
+// Order matters: multi-word terms must come before their substrings.
+const FLAVOR_KEYS = [
+  'peri peri',
+  'chilli garlic',
+  'paneer tikka',
+  'achari tikka',
+  'pahadi tikka',
+  'malai tikka',
+  'bbq chicken',
+  'mexican loaded',
+  'tikka',
+  'achari',
+  'pahadi',
+  'malai',
+  'chipotle',
+  'chatpata',
+  'angara',
+  'haryali',
+  'makhmali',
+  'makhni',
+  'mexican',
+  'bbq',
+  'paneer',
+  'falafel',
+  'classic',
+];
+
+function extractFlavor(name: string): string | null {
+  const lower = name.toLowerCase();
+  for (const key of FLAVOR_KEYS) {
+    if (lower.includes(key)) return key;
+  }
+  return null;
+}
+
+type Pair = { dish: Dish; category: Category };
+
+function findInCategory(catName: string, predicate: (d: Dish) => boolean): Pair | null {
+  const cat = categories.find((c) => c.name === catName);
+  if (!cat) return null;
+  const dish = cat.dishes.find(predicate);
+  return dish ? { dish, category: cat } : null;
+}
+
+function buildPairings(item: Dish, currentCategory: string): Pair[] {
+  const flavor = extractFlavor(item.name);
+  const result: Pair[] = [];
+  const seenIds = new Set<string>([String(item.id)]);
+  const seenCats = new Set<string>([currentCategory]);
+
+  const push = (p: Pair | null) => {
+    if (!p) return;
+    if (seenIds.has(String(p.dish.id))) return;
+    result.push(p);
+    seenIds.add(String(p.dish.id));
+    seenCats.add(p.category.name);
+  };
+
+  // 1. Same-flavor match across other categories (one per category)
+  if (flavor) {
+    for (const cat of categories) {
+      if (result.length >= 3) break;
+      if (seenCats.has(cat.name)) continue;
+      const match = cat.dishes.find((d) => d.name.toLowerCase().includes(flavor));
+      if (match) push({ dish: match, category: cat });
+    }
+  }
+
+  // 2. Complementary categories — pad with one dish each, in priority order
+  const FALLBACK_ORDER = [
+    'Loaded Fries',
+    'Bomb Salads',
+    'Bomb Nachos',
+    'Quesadillas',
+    'Bomb Bowls',
+    'Bomb Panini',
+    'Bomb Rolls',
+    'Build Your Own Bowl',
+  ];
+
+  for (const catName of FALLBACK_ORDER) {
+    if (result.length >= 3) break;
+    if (seenCats.has(catName)) continue;
+    // Prefer a same-flavor dish in this category if any; else pick the first
+    push(
+      findInCategory(catName, (d) =>
+        flavor ? d.name.toLowerCase().includes(flavor) : true
+      ) ?? findInCategory(catName, () => true)
+    );
+  }
+
+  return result.slice(0, 3);
 }
 
 interface Props {
@@ -387,7 +475,7 @@ export default function ItemDetailPage({
   const flavour = FLAVOUR_BY_CATEGORY[category.name] ?? 'Crafted with care · Made fresh · Served hot';
   const ingredients = INGREDIENTS_BY_CATEGORY[category.name] ?? DEFAULT_INGREDIENTS;
   const process = PROCESS_BY_CATEGORY[category.name] ?? DEFAULT_PROCESS;
-  const pairings = useMemo(() => buildPairings(category.name), [category.name]);
+  const pairings = useMemo(() => buildPairings(item, category.name), [item, category.name]);
 
   const current = variants.find((v) => v.id === selectedVariant) ?? variants[0];
   const badgeText = item.special ? 'BESTSELLER' : item.hot ? '🔥 HOT FAVOURITE' : null;
