@@ -10,20 +10,19 @@ interface Props {
   onViewMenu: () => void;
 }
 
-const BRICK = '#8B2020';
-const CREAM = '#FAF8F4';
+const RED = '#8B1A1A';
+const YELLOW = '#F5C518';
+const SOFT_YELLOW = '#F5D78A';
 const WHITE = '#FFFFFF';
-const CHARCOAL = '#1A1710';
-const GRAY = '#6B6350';
-const STONE = '#E0DDD6';
+const DARK = '#1A0000';
 
 const HEAD = "'Playfair Display', Georgia, serif";
 const BODY = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
 
 const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.45 },
+  transition: { delay: delay * 0.4, duration: 0.35 },
 });
 
 export default function HomePage({ onViewMenu }: Props) {
@@ -34,7 +33,7 @@ export default function HomePage({ onViewMenu }: Props) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: CREAM,
+        background: RED,
         fontFamily: BODY,
         padding: 16,
       }}
@@ -47,9 +46,9 @@ export default function HomePage({ onViewMenu }: Props) {
           width: '100%',
           maxWidth: 360,
           minHeight: 'calc(100vh - 32px)',
-          background: WHITE,
-          border: `1px solid ${STONE}`,
-          borderRadius: 10,
+          background: RED,
+          border: `1.5px solid ${YELLOW}`,
+          borderRadius: 16,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -67,11 +66,11 @@ export default function HomePage({ onViewMenu }: Props) {
               width: 76,
               height: 76,
               borderRadius: '50%',
-              background: BRICK,
+              background: RED,
+              border: `2.5px solid ${YELLOW}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 6px 22px rgba(139,32,32,0.18)',
             }}
           >
             <span
@@ -79,7 +78,7 @@ export default function HomePage({ onViewMenu }: Props) {
                 fontFamily: HEAD,
                 color: WHITE,
                 fontSize: 11,
-                fontWeight: 600,
+                fontWeight: 700,
                 textAlign: 'center',
                 lineHeight: 1.3,
                 letterSpacing: '0.06em',
@@ -93,9 +92,9 @@ export default function HomePage({ onViewMenu }: Props) {
             {...fadeUp(0.2)}
             style={{
               fontFamily: HEAD,
-              color: CHARCOAL,
+              color: WHITE,
               fontSize: 26,
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: '0.01em',
               textAlign: 'center',
               lineHeight: 1.2,
@@ -110,7 +109,7 @@ export default function HomePage({ onViewMenu }: Props) {
             {...fadeUp(0.3)}
             style={{
               fontStyle: 'italic',
-              color: GRAY,
+              color: SOFT_YELLOW,
               fontSize: 13,
               textAlign: 'center',
               margin: 0,
@@ -120,7 +119,7 @@ export default function HomePage({ onViewMenu }: Props) {
             Freshly Rolled. Boldly Bowled.
           </motion.p>
 
-          <div style={{ width: 36, height: 1.5, background: BRICK }} />
+          <div style={{ width: 36, height: 1.5, background: YELLOW }} />
 
           <motion.div {...fadeUp(0.4)} style={{ display: 'flex', gap: 10, marginTop: 2 }}>
             {[
@@ -137,17 +136,17 @@ export default function HomePage({ onViewMenu }: Props) {
                 whileTap={{ scale: 0.9 }}
                 whileHover={{ y: -2 }}
                 style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 10,
-                  border: `1px solid ${STONE}`,
+                  border: `1.5px solid ${WHITE}`,
+                  borderRadius: 8,
+                  padding: 8,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: BRICK,
+                  color: WHITE,
                   fontSize: 16,
-                  background: WHITE,
+                  background: 'transparent',
                   textDecoration: 'none',
+                  lineHeight: 0,
                 }}
               >
                 <Icon />
@@ -165,12 +164,12 @@ export default function HomePage({ onViewMenu }: Props) {
           style={{
             width: '100%',
             padding: '14px 0',
-            background: BRICK,
+            background: YELLOW,
             border: 'none',
             borderRadius: 24,
-            color: WHITE,
+            color: DARK,
             fontFamily: BODY,
-            fontWeight: 600,
+            fontWeight: 700,
             fontSize: 13,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -179,7 +178,7 @@ export default function HomePage({ onViewMenu }: Props) {
             alignItems: 'center',
             justifyContent: 'center',
             gap: 8,
-            boxShadow: '0 4px 18px rgba(139,32,32,0.18)',
+            boxShadow: '0 4px 18px rgba(0,0,0,0.18)',
           }}
         >
           <FaUtensils /> Explore Our Menu
@@ -188,8 +187,8 @@ export default function HomePage({ onViewMenu }: Props) {
         {/* BOTTOM — Address + Contact + Powered By */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, width: '100%' }}>
           <motion.div {...fadeUp(0.6)} style={{ textAlign: 'center' }}>
-            <SectionLabel>Address</SectionLabel>
-            <p style={{ fontSize: 12, color: CHARCOAL, lineHeight: 1.6, margin: '6px 0 0', fontWeight: 400 }}>
+            <PillLabel>Address</PillLabel>
+            <p style={{ fontSize: 12, color: WHITE, lineHeight: 1.6, margin: '8px 0 0', fontWeight: 400 }}>
               Shop No. 8, Trishul Commercial Complex,
               <br />
               Shiv Mandir Road, Ambernath East,
@@ -199,15 +198,15 @@ export default function HomePage({ onViewMenu }: Props) {
           </motion.div>
 
           <motion.div {...fadeUp(0.7)} style={{ textAlign: 'center' }}>
-            <SectionLabel>Contact</SectionLabel>
-            <p style={{ fontSize: 13, color: CHARCOAL, margin: '6px 0 2px', fontWeight: 500 }}>
+            <PillLabel>Contact</PillLabel>
+            <p style={{ fontSize: 13, color: WHITE, margin: '8px 0 2px', fontWeight: 500 }}>
               +91 6754567687
             </p>
             <a
               href="https://www.bombrollsandbowls.in"
               target="_blank"
               rel="noreferrer"
-              style={{ fontSize: 12, color: BRICK, textDecoration: 'underline', fontWeight: 500 }}
+              style={{ fontSize: 12, color: WHITE, textDecoration: 'underline', fontWeight: 400 }}
             >
               www.bombrollsandbowls.in
             </a>
@@ -217,20 +216,20 @@ export default function HomePage({ onViewMenu }: Props) {
             {...fadeUp(0.8)}
             style={{
               textAlign: 'center',
-              borderTop: `1px solid ${STONE}`,
+              borderTop: `1px solid rgba(245,197,24,0.3)`,
               paddingTop: 10,
               width: '100%',
             }}
           >
-            <p style={{ fontSize: 10, color: GRAY, margin: '0 0 2px', letterSpacing: '0.04em' }}>
+            <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.6)', margin: '0 0 2px', letterSpacing: '0.04em' }}>
               Powered by
             </p>
             <p
               style={{
                 fontFamily: HEAD,
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: 13,
-                color: CHARCOAL,
+                color: YELLOW,
                 margin: 0,
                 letterSpacing: '0.02em',
               }}
@@ -244,22 +243,23 @@ export default function HomePage({ onViewMenu }: Props) {
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function PillLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div
+    <span
       style={{
+        display: 'inline-block',
+        border: `1px solid ${YELLOW}`,
+        color: YELLOW,
+        borderRadius: 20,
+        padding: '3px 14px',
+        fontSize: 11,
         fontFamily: BODY,
-        fontSize: 10,
         fontWeight: 600,
         letterSpacing: '0.06em',
         textTransform: 'uppercase',
-        color: GRAY,
-        borderBottom: '1.5px solid #8B2020',
-        display: 'inline-block',
-        paddingBottom: 3,
       }}
     >
       {children}
-    </div>
+    </span>
   );
 }
