@@ -100,6 +100,10 @@ export default function App() {
     }, 900);
   };
 
+  const navigateToDish = (dish: Dish, cat: Category) => {
+    navigate('item', { item: dish, category: cat });
+  };
+
   return (
     <div
       style={{
@@ -167,6 +171,8 @@ export default function App() {
               item={selectedItem}
               category={selectedCategory}
               onBack={() => navigate('detail')}
+              onHome={() => navigate('home')}
+              onSelectDish={navigateToDish}
             />
           </motion.div>
         )}

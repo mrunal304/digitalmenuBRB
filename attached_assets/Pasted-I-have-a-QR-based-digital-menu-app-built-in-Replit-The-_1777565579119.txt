@@ -1,0 +1,98 @@
+I have a QR-based digital menu app built in Replit. The homepage and category/subcategory navigation is already done (Home → Our Menu → Rolls → Angara Roll, etc.). I only want to redesign the dish detail page (e.g. Angara Roll). This is a view-only menu — no cart, no ordering system needed.
+
+STRICT DESIGN RULES — READ FIRST:
+
+❌ No cartoon illustrations, emoji icons, SVG food drawings, or placeholder images
+❌ No "Made with Replit" badges or generic UI kit components
+✅ Use real food photography via Unsplash API or hardcoded Unsplash URLs (search: "angara roll food", "kathi roll street food india")
+✅ Premium feel — think Zomato Gold / Michelin restaurant menu aesthetic
+✅ Color palette: Deep charcoal #1A1A1A, Warm cream #F5F0E8, Accent red #C0392B, Muted gold #B8860B
+✅ Typography: Use Google Fonts — Playfair Display for headings, Inter for body text
+
+
+PAGE STRUCTURE — DISH DETAIL PAGE:
+
+1. HERO SECTION
+
+Full-width real food photo (from Unsplash), height ~45vh
+Dark gradient overlay from bottom
+Back arrow (top left, white, circular button)
+"🔥 HOT FAVOURITE" or "BESTSELLER" badge — pill shape, red background, white text — top right
+Item name in large Playfair Display white font overlaid at bottom of image
+Flavor descriptor in small muted text below name (e.g. "Charcoal-grilled · Bold spice · House sauce")
+
+
+2. PRICING + VEG/NON-VEG SELECTOR
+
+Clean card below hero
+Toggle between Veg / Non-Veg using a segmented pill selector
+Veg options: Paneer (₹X), Potato (₹X) — Non-Veg: Chicken (₹X)
+Selected option shows price update dynamically
+Green dot for veg, red dot for non-veg (standard Indian food symbol)
+
+
+3. "WHAT GOES INTO IT" — INGREDIENTS SECTION
+
+Section heading: WHAT GOES INTO IT in small caps, red accent underline
+Show 4–6 key ingredients as a horizontal pill/tag list
+Each tag: ingredient name + quantity in small grey text below (e.g. "Angara Masala · 2 tsp", "Charcoal Smoke · Signature", "House Chutney · 30ml")
+Clean minimal card, cream background
+
+
+4. "HOW IT'S MADE" — PROCESS SECTION
+
+Section heading: THE CRAFT in small caps
+2–3 step process shown as a vertical timeline with thin red connector line
+Each step: bold short title + 1 line description
+Example steps:
+
+Marination — Protein marinated overnight in angara spice blend
+Charcoal Finish — Smoked on live charcoal for 4 minutes for that signature char
+House Sauce — Layered with our secret in-house sauce, made fresh daily
+
+
+No icons — just clean numbered steps or dot markers
+
+
+5. "PAIR IT WITH" — BEST COMBINATIONS
+
+Section heading: PAIRS PERFECTLY WITH
+Show 2–3 dish cards horizontally scrollable
+Each card: real Unsplash food image, dish name, category label (e.g. "Bomb Salads"), price
+Subtle card shadow, rounded corners, no cartoon art
+Tapping a card navigates to that dish's detail page
+
+
+6. "WHY THIS ONE" — TRUST SECTION
+
+3 short lines, no icons, just clean typography:
+
+Made to order — Never pre-made, always fresh
+Real ingredients — No preservatives or artificial flavours
+Customer favourite — One of our most reordered dishes
+
+
+Minimal divider lines between each point
+
+
+7. BOTTOM STICKY BAR
+
+Fixed at bottom, cream/white background with top border
+Left: Item name + selected variant (e.g. "Angara Roll · Chicken")
+Right: "Ask for this at the counter →" in red text (no cart button — this is view only)
+
+
+8. BOTTOM NAV
+
+3 tabs: Home · Menu · Info
+Active tab in red, inactive in grey
+Clean outline-style icons (use Lucide or Heroicons CDN)
+
+
+TECHNICAL NOTES:
+
+Use Unsplash Source API for images: https://source.unsplash.com/800x600/?kathi-roll,indian-street-food
+All data can be hardcoded as a JS object per dish — no backend needed
+Make it fully mobile responsive (max-width 430px centered on desktop)
+Smooth scroll, subtle fade-in animations on section load
+No login, no cart, no payment — pure display menu
